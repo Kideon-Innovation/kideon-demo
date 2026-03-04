@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kideon – Kanzlei Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: oklch(0.98 0 0);
+    --fg: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-fg: oklch(0.145 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-fg: oklch(0.556 0 0);
+    --border: oklch(0.922 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-fg: oklch(0.985 0 0);
+    --radius: 0.75rem;
+    --green: oklch(0.627 0.194 149.214);
+    --green-light: oklch(0.962 0.044 156.743);
+    --green-bg: oklch(0.925 0.084 155.995);
+    --amber: oklch(0.666 0.179 58.318);
+    --amber-light: oklch(0.977 0.032 82.85);
+    --amber-bg: oklch(0.945 0.064 85.116);
+    --red: oklch(0.577 0.245 27.325);
+    --red-light: oklch(0.971 0.031 21.153);
+    --red-bg: oklch(0.936 0.062 18.334);
+    --blue: oklch(0.546 0.245 262.881);
+    --blue-light: oklch(0.962 0.023 255.585);
+    --blue-bg: oklch(0.918 0.057 258.009);
+    --purple: oklch(0.541 0.281 293.009);
+    --purple-light: oklch(0.964 0.024 286.375);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: padding 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .header.compact {
+    padding: 8px 20px;
+    box-shadow: 0 1px 8px oklch(0 0 0 / 0.06);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2px;
+  }
+
+  .header.compact .header-top {
+    margin-bottom: 0;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-logo {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    transition: width 0.25s ease, height 0.25s ease;
+  }
+
+  .header.compact .header-logo {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+
+  .header-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--fg);
+    transition: font-size 0.25s ease;
+  }
+
+  .header.compact .header-title {
+    font-size: 14px;
+  }
+
+  .header-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: oklch(0.92 0 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--muted-fg);
+    transition: width 0.25s ease, height 0.25s ease;
+  }
+
+  .header.compact .header-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+
+  .header-details {
+    overflow: hidden;
+    max-height: 40px;
+    transition: max-height 0.25s ease, opacity 0.2s ease;
+    opacity: 1;
+  }
+
+  .header.compact .header-details {
+    max-height: 0;
+    opacity: 0;
+  }
+
+  .header-kanzlei {
+    font-size: 13px;
+    color: var(--muted-fg);
+    margin-left: 42px;
+  }
+
+  .header-date {
+    font-size: 12px;
+    color: oklch(0.65 0 0);
+    margin-left: 42px;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .card-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted-fg);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .card-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--fg);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .card-value.hero {
+    font-size: 36px;
+  }
+
+  .card-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .card-trend.up {
+    color: var(--green);
+    background: var(--green-light);
+  }
+
+  .card-trend.down {
+    color: var(--red);
+    background: var(--red-light);
+  }
+
+  .card-trend.neutral {
+    color: var(--amber);
+    background: var(--amber-light);
+  }
+
+  /* ── Section Label ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted-fg);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 24px 0 10px;
+  }
+
+  /* ── Grid Layouts ── */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hero-grid .card:first-child {
+    border-left: 3px solid var(--blue);
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .kpi-grid .card {
+    text-align: center;
+    padding: 14px 8px;
+  }
+
+  .kpi-grid .card-value {
+    font-size: 22px;
+  }
+
+  .kpi-grid .card-label {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* ── Sparkline Chart (SVG) ── */
+  .sparkline-container {
+    padding: 12px 0 0;
+  }
+
+  .sparkline-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted-fg);
+    margin-top: 6px;
+    padding: 0 2px;
+  }
+
+  /* ── Horizontal Bars ── */
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .bar-row:last-child { margin-bottom: 0; }
+
+  .bar-label {
+    font-size: 13px;
+    font-weight: 500;
+    width: 72px;
+    flex-shrink: 0;
+    color: var(--fg);
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 24px;
+    background: oklch(0.96 0 0);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.6s ease;
+  }
+
+  .bar-value {
+    font-size: 13px;
+    font-weight: 600;
+    width: 42px;
+    text-align: right;
+    flex-shrink: 0;
+    color: var(--muted-fg);
+  }
+
+  /* ── Table / List ── */
+  .list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+
+  .list-item:last-child { border-bottom: none; }
+
+  .list-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fg);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .list-amount {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+
+  .list-meta {
+    font-size: 12px;
+    color: var(--muted-fg);
+    white-space: nowrap;
+  }
+
+  .list-amount.positive { color: var(--green); }
+  .list-amount.negative { color: var(--red); }
+
+  .list-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .badge-overdue {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .badge-overdue.high {
+    background: var(--red-light);
+    color: var(--red);
+  }
+
+  .badge-overdue.medium {
+    background: var(--amber-light);
+    color: var(--amber);
+  }
+
+  .badge-overdue.low {
+    background: oklch(0.96 0 0);
+    color: var(--muted-fg);
+  }
+
+  /* ── NPS Gauge ── */
+  .nps-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nps-emoji {
+    font-size: 20px;
+  }
+
+  /* ── Desktop Layout ── */
+  @media (min-width: 640px) {
+    .container { padding: 24px; }
+
+    .hero-grid {
+      grid-template-columns: 1.2fr 1fr 1fr;
+    }
+
+    .kpi-grid .card-value {
+      font-size: 26px;
+    }
+
+    .kpi-grid .card-label {
+      font-size: 11px;
+    }
+
+    .two-col {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .card { padding: 20px; }
+  }
+
+  @media (min-width: 1024px) {
+    .container { padding: 32px; }
+
+    .header {
+      padding: 20px 32px;
+    }
+
+    .card-value.hero {
+      font-size: 42px;
+    }
+
+    .kpi-grid .card-value {
+      font-size: 30px;
+    }
+
+    .kpi-grid .card {
+      padding: 20px 16px;
+    }
+  }
+
+  /* ── Subtle animations ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 2px 12px oklch(0 0 0 / 0.06);
+    }
+  }
+
+  /* ── Pull-to-refresh hint ── */
+  .refresh-hint {
+    text-align: center;
+    font-size: 11px;
+    color: oklch(0.7 0 0);
+    padding: 20px 0 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo">K</div>
+      <div class="header-title">Dashboard</div>
+    </div>
+    <div class="header-avatar">DK</div>
+  </div>
+  <div class="header-details">
+    <div class="header-kanzlei">Kanzlei Dr. Keller</div>
+    <div class="header-date">Stand: 04.03.2026 · 09:14 Uhr</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ═══ HERO: Umsatz, Kontostand, Offene Posten ═══ -->
+  <div class="hero-grid">
+    <div class="card">
+      <div class="card-label">Umsatz März · Stand 04.03.</div>
+      <div class="card-value hero">€162.032</div>
+      <span class="card-trend up">↑ 11% vs. Feb</span>
+    </div>
+    <div class="card">
+      <div class="card-label">Kontostand · Stand 04.03.</div>
+      <div class="card-value hero">€312.800</div>
+      <span class="card-trend up">↑ €14.600 heute</span>
+    </div>
+    <div class="card">
+      <div class="card-label">Offene Posten · Stand 04.03.</div>
+      <div class="card-value hero">€78.450</div>
+      <span class="card-trend down">↑ 5 Rechnungen &gt;30d</span>
+    </div>
+  </div>
+
+  <!-- ═══ Vertrieb ═══ -->
+  <div class="section-label">Vertrieb · diese Woche</div>
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="card-label">Anfragen</div>
+      <div class="card-value">12</div>
+      <span class="card-trend up">↑ 3</span>
+    </div>
+    <div class="card">
+      <div class="card-label">Abschlüsse</div>
+      <div class="card-value">5</div>
+      <span class="card-trend up">↑ 2</span>
+    </div>
+    <div class="card">
+      <div class="card-label">Abschlussrate</div>
+      <div class="card-value">42%</div>
+      <span class="card-trend neutral">→ stabil</span>
+    </div>
+  </div>
+
+  <!-- ═══ Team & Effizienz ═══ -->
+  <div class="section-label">Team & Effizienz</div>
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="card-label">Zeiterfassung</div>
+      <div class="card-value">84%</div>
+      <span class="card-trend up">↑ 3%</span>
+    </div>
+    <div class="card">
+      <div class="card-label">Fakturierung</div>
+      <div class="card-value">73%</div>
+      <span class="card-trend up">↑ 5%</span>
+    </div>
+    <div class="card">
+      <div class="card-label">Krankheit</div>
+      <div class="card-value">3,8%</div>
+      <span class="card-trend up">↓ 1.2%</span>
+    </div>
+  </div>
+
+  <!-- ═══ Mandanten ═══ -->
+  <div class="section-label">Mandanten & Zufriedenheit</div>
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="card-label">Aktive Mandate</div>
+      <div class="card-value">284</div>
+      <span class="card-trend up">↑ 12 netto</span>
+    </div>
+    <div class="card">
+      <div class="card-label">Ø Umsatz/Mandat p.a.</div>
+      <div class="card-value">€6.852</div>
+      <span class="card-trend up">↑ 8%</span>
+    </div>
+    <div class="card">
+      <div class="card-label">Churn Rate</div>
+      <div class="card-value">1,6%</div>
+      <span class="card-trend up">↓ 0.3%</span>
+    </div>
+  </div>
+
+  <!-- ═══ Umsatzentwicklung (Sparkline) ═══ -->
+  <div class="section-label">Umsatzentwicklung</div>
+  <div class="card">
+    <svg viewBox="0 0 600 130" style="width:100%;display:block;">
+      <!-- Area fill -->
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="oklch(0.546 0.245 262.881)" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="oklch(0.546 0.245 262.881)" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,96 L100,82 200,56 300,64 400,42 500,22 600,6 L600,120 L0,120 Z" fill="url(#areaGrad)"/>
+      <!-- Line -->
+      <polyline points="0,96 100,82 200,56 300,64 400,42 500,22 600,6"
+        fill="none" stroke="oklch(0.546 0.245 262.881)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Dots -->
+      <circle cx="0" cy="96" r="4" fill="oklch(0.546 0.245 262.881)"/>
+      <circle cx="100" cy="82" r="4" fill="oklch(0.546 0.245 262.881)"/>
+      <circle cx="200" cy="56" r="4" fill="oklch(0.546 0.245 262.881)"/>
+      <circle cx="300" cy="64" r="4" fill="oklch(0.546 0.245 262.881)"/>
+      <circle cx="400" cy="42" r="4" fill="oklch(0.546 0.245 262.881)"/>
+      <circle cx="500" cy="22" r="4" fill="oklch(0.546 0.245 262.881)"/>
+      <circle cx="600" cy="6" r="5" fill="oklch(0.546 0.245 262.881)" stroke="white" stroke-width="2"/>
+      <!-- Value labels -->
+      <text x="4" y="90" font-family="Inter,sans-serif" font-size="7" fill="oklch(0.556 0 0)" text-anchor="start">108k</text>
+      <text x="100" y="76" font-family="Inter,sans-serif" font-size="7" fill="oklch(0.556 0 0)" text-anchor="middle">118k</text>
+      <text x="200" y="50" font-family="Inter,sans-serif" font-size="7" fill="oklch(0.556 0 0)" text-anchor="middle">134k</text>
+      <text x="300" y="58" font-family="Inter,sans-serif" font-size="7" fill="oklch(0.556 0 0)" text-anchor="middle">127k</text>
+      <text x="400" y="36" font-family="Inter,sans-serif" font-size="7" fill="oklch(0.556 0 0)" text-anchor="middle">141k</text>
+      <text x="500" y="16" font-family="Inter,sans-serif" font-size="7" fill="oklch(0.556 0 0)" text-anchor="middle">146k</text>
+      <text x="596" y="2" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="oklch(0.145 0 0)" text-anchor="end">162k</text>
+    </svg>
+    <div class="sparkline-labels">
+      <span>Sep</span><span>Okt</span><span>Nov</span><span>Dez</span><span>Jan</span><span>Feb</span><span>Mär</span>
+    </div>
+  </div>
+
+  <!-- ═══ Leistungsmix + Offene Posten ═══ -->
+  <div class="section-label">Details</div>
+  <div class="two-col">
+
+    <!-- Leistungsmix -->
+    <div class="card">
+      <div class="card-label" style="margin-bottom:14px;">Leistungsmix</div>
+      <div class="bar-row">
+        <span class="bar-label">JA</span>
+        <div class="bar-track"><div class="bar-fill" style="width:38%;background:oklch(0.546 0.245 262.881);"></div></div>
+        <span class="bar-value">38%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">ESt</span>
+        <div class="bar-track"><div class="bar-fill" style="width:24%;background:oklch(0.541 0.281 293.009);"></div></div>
+        <span class="bar-value">24%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">FiBu</span>
+        <div class="bar-track"><div class="bar-fill" style="width:18%;background:oklch(0.627 0.194 149.214);"></div></div>
+        <span class="bar-value">18%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Lohn</span>
+        <div class="bar-track"><div class="bar-fill" style="width:12%;background:oklch(0.666 0.179 58.318);"></div></div>
+        <span class="bar-value">12%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Beratung</span>
+        <div class="bar-track"><div class="bar-fill" style="width:8%;background:oklch(0.577 0.245 27.325);"></div></div>
+        <span class="bar-value">8%</span>
+      </div>
+    </div>
+
+    <!-- Offene Posten Top 5 -->
+    <div class="card">
+      <div class="card-label" style="margin-bottom:8px;">Offene Posten · Top 5</div>
+      <div class="list-item">
+        <div class="list-icon" style="background:var(--red-light);color:var(--red);">M</div>
+        <span class="list-name">Müller GmbH</span>
+        <span class="list-amount">€14.200</span>
+        <span class="badge-overdue high">47 Tage</span>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background:var(--amber-light);color:var(--amber);">S</div>
+        <span class="list-name">Schmidt KG</span>
+        <span class="list-amount">€11.800</span>
+        <span class="badge-overdue high">32 Tage</span>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background:var(--amber-light);color:var(--amber);">W</div>
+        <span class="list-name">Weber & Partner</span>
+        <span class="list-amount">€9.350</span>
+        <span class="badge-overdue medium">28 Tage</span>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background:oklch(0.96 0 0);color:var(--muted-fg);">F</div>
+        <span class="list-name">Fischer Immobilien</span>
+        <span class="list-amount">€7.200</span>
+        <span class="badge-overdue low">14 Tage</span>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background:oklch(0.96 0 0);color:var(--muted-fg);">B</div>
+        <span class="list-name">Braun Consulting</span>
+        <span class="list-amount">€5.900</span>
+        <span class="badge-overdue low">7 Tage</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Bankbewegungen ═══ -->
+  <div style="margin-top:12px;">
+    <div class="card">
+      <div class="card-label" style="margin-bottom:8px;">Letzte Bankbewegungen</div>
+      <div class="list-item">
+        <div class="list-icon" style="background:var(--green-light);color:var(--green);">↓</div>
+        <span class="list-name">Richter Steuerberatung</span>
+        <span class="list-amount positive">+€8.400</span>
+        <span class="list-meta">heute</span>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background:var(--green-light);color:var(--green);">↓</div>
+        <span class="list-name">Weber & Partner</span>
+        <span class="list-amount positive">+€6.250</span>
+        <span class="list-meta">heute</span>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background:var(--red-light);color:var(--red);">↑</div>
+        <span class="list-name">Büromiete März</span>
+        <span class="list-amount negative">−€4.800</span>
+        <span class="list-meta">gestern</span>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background:var(--red-light);color:var(--red);">↑</div>
+        <span class="list-name">DATEV Lizenz</span>
+        <span class="list-amount negative">−€3.490</span>
+        <span class="list-meta">gestern</span>
+      </div>
+      <div class="list-item">
+        <div class="list-icon" style="background:var(--green-light);color:var(--green);">↓</div>
+        <span class="list-name">Hofmann GmbH</span>
+        <span class="list-amount positive">+€11.200</span>
+        <span class="list-meta">02.03.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="refresh-hint">Letzte Aktualisierung: 04.03.2026, 09:14 Uhr</div>
+
+</main>
+
+<script>
+  const header = document.querySelector('.header');
+  let lastY = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 40) {
+      header.classList.add('compact');
+    } else {
+      header.classList.remove('compact');
+    }
+    lastY = y;
+  }, { passive: true });
+</script>
+
+</body>
+</html>

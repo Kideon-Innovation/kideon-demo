@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PMPTax Cockpit – V2 Mockup</title>
+<title>Kideon – Kanzlei Cockpit</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -178,6 +178,18 @@
   .sidebar-nav-badge.red {
     background: var(--red-bg);
     color: var(--red);
+  }
+
+  .sidebar-nav-badge.blue {
+    background: var(--blue-bg);
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .sidebar-nav-item.disabled {
+    opacity: 0.4;
+    pointer-events: none;
   }
 
   .sidebar-footer {
@@ -1094,7 +1106,38 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 16px;
+    position: relative;
   }
+  .dash-card.has-breakdown { cursor:pointer; }
+  .dash-card-breakdown {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;right:0;
+    z-index:50;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-top:none;
+    border-radius:0 0 var(--radius) var(--radius);
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+    padding:8px 0;
+  }
+  .dash-card-breakdown.open { display:block; }
+  .dash-breakdown-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:8px 16px;
+    font-size:13px;
+    color:var(--fg);
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .dash-breakdown-row:hover { background:var(--hover); }
+  .dash-breakdown-row .bd-label { display:flex;align-items:center;gap:8px; }
+  .dash-breakdown-row .bd-dot { width:8px;height:8px;border-radius:50%;flex-shrink:0; }
+  .dash-breakdown-row .bd-count { font-weight:600; }
+  .dash-breakdown-row .bd-arrow { color:var(--muted-fg);font-size:11px; }
   .dash-card-label {
     font-size: 12px;
     font-weight: 500;
@@ -1191,10 +1234,10 @@
   <aside class="sidebar">
     <div class="sidebar-header">
       <div class="sidebar-logo">
-        <div class="sidebar-logo-icon">P</div>
+        <div class="sidebar-logo-icon">K</div>
         <div>
-          <div class="sidebar-logo-text">pmptax Cockpit</div>
-          <div class="sidebar-logo-sub">pmp Steuerberatung</div>
+          <div class="sidebar-logo-text">Kanzlei Cockpit</div>
+          <div class="sidebar-logo-sub">Ihre Kanzlei-Plattform</div>
         </div>
       </div>
     </div>
@@ -1202,18 +1245,50 @@
     <div class="sidebar-section">
       <div class="sidebar-section-label">Workflow</div>
       <ul class="sidebar-nav">
-        <li class="sidebar-nav-item">
+        <li class="sidebar-nav-item active" data-view="dashboard">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
           Mein Dashboard
         </li>
-        <li class="sidebar-nav-item active">
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Mandatierung</div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-item" data-view="neue-mandate">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+          Neue Mandate
+          <span class="sidebar-nav-badge red">3</span>
+        </li>
+        <li class="sidebar-nav-item" data-view="onboarding">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Onboarding-Status
+          <span class="sidebar-nav-badge amber">5</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Abschluss & Erkl&auml;rungen</div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-item" data-view="ja-versand">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
-          JA-Versand
+          JA-Prozess
           <span class="sidebar-nav-badge amber">12</span>
         </li>
-        <li class="sidebar-nav-item">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
-          Compliance
+        <li class="sidebar-nav-item" data-view="est-versand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+          ESt-Prozess
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Zeiterfassung</div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-item" data-view="zeitbuchungen">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Zeitbuchungen
         </li>
       </ul>
     </div>
@@ -1221,16 +1296,12 @@
     <div class="sidebar-section">
       <div class="sidebar-section-label">Verwaltung</div>
       <ul class="sidebar-nav">
-        <li class="sidebar-nav-item">
+        <li class="sidebar-nav-item" data-view="mandantenstamm">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Mandanten
+          Mandantenstamm
           <span class="sidebar-nav-badge">205</span>
         </li>
-        <li class="sidebar-nav-item">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Mitarbeiter
-        </li>
-        <li class="sidebar-nav-item">
+        <li class="sidebar-nav-item disabled">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
           Einstellungen
         </li>
@@ -1241,7 +1312,7 @@
       <div class="sidebar-user">
         <div class="sidebar-avatar">DP</div>
         <div style="flex:1;min-width:0">
-          <div class="sidebar-user-name">Denis Poscherstnikov</div>
+          <div class="sidebar-user-name">Dr. Martin Keller</div>
           <div class="sidebar-user-role">Partner</div>
         </div>
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted-fg);opacity:0.5"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
@@ -1254,9 +1325,9 @@
     <!-- Topbar -->
     <header class="topbar">
       <div class="topbar-breadcrumb">
-        pmptax Cockpit
+        Kanzlei Cockpit
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-        <span>JA-Versand</span>
+        <span>Mein Dashboard</span>
       </div>
       <div class="topbar-right">
         <div class="search-input">
@@ -1276,11 +1347,11 @@
     <div class="main-with-panel">
 
       <!-- ══ DASHBOARD VIEW ══ -->
-      <div class="main-scroll" id="view-dashboard" style="display:none">
+      <div class="main-scroll" id="view-dashboard">
         <div class="page-header">
           <div>
             <div class="page-title">Mein Dashboard</div>
-            <div class="page-subtitle">Hallo Denis — Veranlagungsjahr 2024 · 62 Mandanten · Stand: 28. Februar 2026</div>
+            <div class="page-subtitle">Hallo Martin — Veranlagungsjahr 2024 · 62 Mandanten · Stand: 28. Februar 2026</div>
           </div>
           <div style="display:flex;align-items:center;gap:10px">
             <div class="year-selector" id="dash-year-selector">
@@ -1292,26 +1363,61 @@
         </div>
 
         <!-- KPI Cards -->
-        <div class="dashboard-grid">
+        <div class="dashboard-grid" style="grid-template-columns:repeat(3,1fr)">
           <div class="dash-card">
             <div class="dash-card-label">Meine Mandanten</div>
             <div class="dash-card-value">62</div>
             <div class="dash-card-sub">von 205 gesamt</div>
           </div>
-          <div class="dash-card" style="border-left:3px solid var(--green)">
+          <div class="dash-card has-breakdown" style="border-left:3px solid var(--green)" onclick="toggleBreakdown(event,'bd-done')">
             <div class="dash-card-label">Abgeschlossen</div>
             <div class="dash-card-value" style="color:var(--green)">28</div>
-            <div class="dash-card-sub">45 % fertig</div>
+            <div class="dash-card-sub">45 % fertig &middot; Details &darr;</div>
+            <div class="dash-card-breakdown" id="bd-done">
+              <div class="dash-breakdown-row" onclick="switchView('ja-versand')"><span class="bd-label"><span class="bd-dot" style="background:var(--green)"></span>JA-Prozess</span><span><span class="bd-count">18</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('est-versand')"><span class="bd-label"><span class="bd-dot" style="background:var(--green)"></span>ESt-Prozess</span><span><span class="bd-count">7</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('onboarding')"><span class="bd-label"><span class="bd-dot" style="background:var(--green)"></span>Onboarding</span><span><span class="bd-count">3</span> <span class="bd-arrow">&rarr;</span></span></div>
+            </div>
           </div>
-          <div class="dash-card" style="border-left:3px solid var(--amber)">
+          <div class="dash-card has-breakdown" style="border-left:3px solid var(--amber)" onclick="toggleBreakdown(event,'bd-wip')">
             <div class="dash-card-label">In Bearbeitung</div>
             <div class="dash-card-value" style="color:var(--amber)">27</div>
-            <div class="dash-card-sub">Phase 1 — in eigener Hand</div>
+            <div class="dash-card-sub">Phase 1 &middot; Details &darr;</div>
+            <div class="dash-card-breakdown" id="bd-wip">
+              <div class="dash-breakdown-row" onclick="switchView('ja-versand')"><span class="bd-label"><span class="bd-dot" style="background:var(--amber)"></span>JA-Prozess</span><span><span class="bd-count">12</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('est-versand')"><span class="bd-label"><span class="bd-dot" style="background:var(--amber)"></span>ESt-Prozess</span><span><span class="bd-count">8</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('onboarding')"><span class="bd-label"><span class="bd-dot" style="background:var(--amber)"></span>Onboarding</span><span><span class="bd-count">5</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('neue-mandate')"><span class="bd-label"><span class="bd-dot" style="background:var(--amber)"></span>Mandatierung</span><span><span class="bd-count">2</span> <span class="bd-arrow">&rarr;</span></span></div>
+            </div>
           </div>
-          <div class="dash-card" style="border-left:3px solid var(--blue)">
+          <div class="dash-card has-breakdown" style="border-left:3px solid var(--blue)" onclick="toggleBreakdown(event,'bd-fa')">
             <div class="dash-card-label">Beim Finanzamt</div>
             <div class="dash-card-value" style="color:var(--blue)">7</div>
-            <div class="dash-card-sub">Phase 2 — warte auf Bescheid</div>
+            <div class="dash-card-sub">Phase 2 &middot; Details &darr;</div>
+            <div class="dash-card-breakdown" id="bd-fa">
+              <div class="dash-breakdown-row" onclick="switchView('ja-versand')"><span class="bd-label"><span class="bd-dot" style="background:var(--blue)"></span>JA-Prozess</span><span><span class="bd-count">5</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('est-versand')"><span class="bd-label"><span class="bd-dot" style="background:var(--blue)"></span>ESt-Prozess</span><span><span class="bd-count">2</span> <span class="bd-arrow">&rarr;</span></span></div>
+            </div>
+          </div>
+          <div class="dash-card has-breakdown" style="border-left:3px solid var(--red)" onclick="toggleBreakdown(event,'bd-anfragen')">
+            <div class="dash-card-label">Neue Anfragen</div>
+            <div class="dash-card-value" style="color:var(--red)">3</div>
+            <div class="dash-card-sub">Mandatierung &middot; Details &darr;</div>
+            <div class="dash-card-breakdown" id="bd-anfragen">
+              <div class="dash-breakdown-row" onclick="switchView('neue-mandate')"><span class="bd-label"><span class="bd-dot" style="background:var(--red)"></span>Erstanfrage</span><span><span class="bd-count">1</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('neue-mandate')"><span class="bd-label"><span class="bd-dot" style="background:var(--amber)"></span>Erstgespr&auml;ch</span><span><span class="bd-count">1</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('neue-mandate')"><span class="bd-label"><span class="bd-dot" style="background:var(--purple)"></span>Vertrag versendet</span><span><span class="bd-count">1</span> <span class="bd-arrow">&rarr;</span></span></div>
+            </div>
+          </div>
+          <div class="dash-card has-breakdown" style="border-left:3px solid var(--amber)" onclick="toggleBreakdown(event,'bd-onboarding')">
+            <div class="dash-card-label">Onboardings aktiv</div>
+            <div class="dash-card-value" style="color:var(--amber)">5</div>
+            <div class="dash-card-sub">Onboarding-Status &middot; Details &darr;</div>
+            <div class="dash-card-breakdown" id="bd-onboarding">
+              <div class="dash-breakdown-row" onclick="switchView('onboarding')"><span class="bd-label"><span class="bd-dot" style="background:var(--amber)"></span>DATEV-Zugang</span><span><span class="bd-count">2</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('onboarding')"><span class="bd-label"><span class="bd-dot" style="background:var(--amber)"></span>Unterlagen fehlen</span><span><span class="bd-count">2</span> <span class="bd-arrow">&rarr;</span></span></div>
+              <div class="dash-breakdown-row" onclick="switchView('onboarding')"><span class="bd-label"><span class="bd-dot" style="background:var(--green)"></span>Abschluss</span><span><span class="bd-count">1</span> <span class="bd-arrow">&rarr;</span></span></div>
+            </div>
           </div>
         </div>
 
@@ -1341,6 +1447,52 @@
                   <span class="yousign-status" style="color:var(--red)">Klärung nötig</span>
                 </li>
               </ul>
+            </div>
+
+            <!-- Mandatierung — Letzte 7 Tage -->
+            <div class="dash-section">
+              <div class="dash-section-title">Mandatierung &mdash; Letzte 7 Tage</div>
+              <div class="card" style="padding:16px">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+                  <div style="text-align:center;padding:10px;background:var(--muted);border-radius:calc(var(--radius) - 2px)">
+                    <div style="font-size:22px;font-weight:700;color:var(--red)">3</div>
+                    <div style="font-size:11px;color:var(--muted-fg)">Neue Anfragen</div>
+                  </div>
+                  <div style="text-align:center;padding:10px;background:var(--muted);border-radius:calc(var(--radius) - 2px)">
+                    <div style="font-size:22px;font-weight:700;color:var(--green)">4</div>
+                    <div style="font-size:11px;color:var(--muted-fg)">Abgeschlossen</div>
+                  </div>
+                  <div style="text-align:center;padding:10px;background:var(--muted);border-radius:calc(var(--radius) - 2px)">
+                    <div style="font-size:22px;font-weight:700">2,3</div>
+                    <div style="font-size:11px;color:var(--muted-fg)">&Oslash; Durchlaufzeit (Tage)</div>
+                  </div>
+                  <div style="text-align:center;padding:10px;background:var(--muted);border-radius:calc(var(--radius) - 2px)">
+                    <div style="font-size:22px;font-weight:700;color:var(--green)">87%</div>
+                    <div style="font-size:11px;color:var(--muted-fg)">Conversion-Rate</div>
+                  </div>
+                </div>
+                <div style="font-size:12px;font-weight:600;color:var(--muted-fg);margin-bottom:8px">Letzte Abschl&uuml;sse</div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:13px">
+                    <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+                    <span style="font-weight:500;flex:1">Familie Hoffmann</span>
+                    <span style="font-size:12px;color:var(--muted-fg)">Zusammenveranlagung</span>
+                    <span style="font-size:12px;color:var(--muted-fg)">03.03.</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:13px">
+                    <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+                    <span style="font-weight:500;flex:1">Klara M&uuml;nch</span>
+                    <span style="font-size:12px;color:var(--muted-fg)">Einkommensteuer</span>
+                    <span style="font-size:12px;color:var(--muted-fg)">02.03.</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:13px">
+                    <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+                    <span style="font-weight:500;flex:1">Weber Technik UG</span>
+                    <span style="font-size:12px;color:var(--muted-fg)">UG</span>
+                    <span style="font-size:12px;color:var(--muted-fg)">01.03.</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Bescheid-Übersicht -->
@@ -1385,10 +1537,13 @@
           <div>
             <!-- Compliance-Fortschritt pro VZ -->
             <div class="dash-section">
-              <div class="dash-section-title">Compliance-Fortschritt</div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div class="dash-section-title" style="margin-bottom:0">Compliance-Fortschritt</div>
+                <span id="compliance-toggle" onclick="toggleCompletedVZ()" style="font-size:11px;color:var(--blue);cursor:pointer;user-select:none">Erledigte ausblenden</span>
+              </div>
               <div class="card" style="padding:16px">
-                <div style="display:flex;flex-direction:column;gap:14px">
-                  <div>
+                <div style="display:flex;flex-direction:column;gap:14px" id="compliance-vz-list">
+                  <div data-vz-pct="45">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
                       <span style="font-size:13px;font-weight:500">VZ 2024</span>
                       <span style="font-size:13px;font-weight:600;color:var(--amber)">45 %</span>
@@ -1398,7 +1553,7 @@
                     </div>
                     <div style="font-size:11px;color:var(--muted-fg);margin-top:2px">28 von 62 abgeschlossen</div>
                   </div>
-                  <div>
+                  <div data-vz-pct="92">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
                       <span style="font-size:13px;font-weight:500">VZ 2023</span>
                       <span style="font-size:13px;font-weight:600;color:var(--green)">92 %</span>
@@ -1408,7 +1563,7 @@
                     </div>
                     <div style="font-size:11px;color:var(--muted-fg);margin-top:2px">57 von 62 abgeschlossen</div>
                   </div>
-                  <div>
+                  <div data-vz-pct="100">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
                       <span style="font-size:13px;font-weight:500">VZ 2022</span>
                       <span style="font-size:13px;font-weight:600;color:var(--green)">100 %</span>
@@ -1475,10 +1630,10 @@
       </div>
 
       <!-- ══ JA-VERSAND VIEW ══ -->
-      <div class="main-scroll" id="view-ja-versand">
+      <div class="main-scroll" id="view-ja-versand" style="display:none">
         <div class="page-header">
           <div>
-            <div class="page-title">Jahresabschluss-Versand</div>
+            <div class="page-title">Jahresabschluss-Prozess</div>
             <div class="page-subtitle">Veranlagungsjahr 2024 &middot; 205 Mandanten &middot; Stand: 28. Februar 2026</div>
           </div>
           <div style="display:flex;align-items:center;gap:10px">
@@ -2048,6 +2203,1350 @@
         </div>
       </div>
 
+      <!-- ══ NEUE MANDATE VIEW ══ -->
+      <div class="main-scroll" id="view-neue-mandate" style="display:none">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Neue Mandate</div>
+            <div class="page-subtitle">Mandatsanfragen &amp; Onboarding-Pipeline &middot; 22 Mandate</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="btn btn-outline">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Export
+            </button>
+          </div>
+        </div>
+
+        <!-- Pipeline Cards -->
+        <div class="pipeline-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="pipeline-card">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--red)"></div>
+              <span class="pipeline-card-label">Neue Anfragen</span>
+            </div>
+            <div class="pipeline-card-value" style="color:var(--red)">3</div>
+            <div class="pipeline-card-sub">Unbearbeitet</div>
+            <div class="pipeline-progress">
+              <div class="pipeline-progress-fill" style="width:14%;background:var(--red)"></div>
+            </div>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--amber)"></div>
+              <span class="pipeline-card-label">In Qualifizierung</span>
+            </div>
+            <div class="pipeline-card-value" style="color:var(--amber)">5</div>
+            <div class="pipeline-card-sub">Formular l&auml;uft</div>
+            <div class="pipeline-progress">
+              <div class="pipeline-progress-fill" style="width:23%;background:var(--amber)"></div>
+            </div>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--purple)"></div>
+              <span class="pipeline-card-label">Bereit zum Abschluss</span>
+            </div>
+            <div class="pipeline-card-value" style="color:var(--purple)">2</div>
+            <div class="pipeline-card-sub">Vertrag vorbereitet</div>
+            <div class="pipeline-progress">
+              <div class="pipeline-progress-fill" style="width:9%;background:var(--purple)"></div>
+            </div>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--green)"></div>
+              <span class="pipeline-card-label">Abgeschlossen</span>
+            </div>
+            <div class="pipeline-card-value" style="color:var(--green)">12</div>
+            <div class="pipeline-card-sub">Diesen Monat</div>
+            <div class="pipeline-progress">
+              <div class="pipeline-progress-fill" style="width:55%;background:var(--green)"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mandanten Table -->
+        <div class="card">
+          <div class="tabs" id="mandate-tabs">
+            <div class="tab active" data-mfilter="alle">Alle <span class="tab-count">22</span></div>
+            <div class="tab" data-mfilter="neu">Neue Anfragen <span class="tab-count">3</span></div>
+            <div class="tab" data-mfilter="qualifizierung">Qualifizierung <span class="tab-count">5</span></div>
+            <div class="tab" data-mfilter="vertrag">Vertragsphase <span class="tab-count">2</span></div>
+            <div class="tab" data-mfilter="abgeschlossen">Abgeschlossen <span class="tab-count">12</span></div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-input">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Mandant suchen...
+            </div>
+            <div class="filter-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+              Filter
+            </div>
+            <div class="filter-spacer"></div>
+            <div class="filter-info">22 Mandate &middot; 3 neue Anfragen</div>
+          </div>
+
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32px"></th>
+                  <th class="sortable">Anfrage</th>
+                  <th>Typ</th>
+                  <th>Fortschritt</th>
+                  <th class="sortable">Status</th>
+                  <th class="sortable">Eingegangen</th>
+                  <th style="width:100px">Aktionen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Row 1: Thomas & Maria Richter — Step 4/5 -->
+                <tr data-mphase="vertrag">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="mandatierung" data-id="richter">Thomas &amp; Maria Richter</div>
+                    <div class="mandant-sub">Website &middot; Zusammenveranlagung</div>
+                  </td>
+                  <td><span class="badge badge-blue">Einkommensteuer</span></td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Anfrage eingegangen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Daten erfasst"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Ausweis verifiziert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Vertrag signiert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="DATEV-Sync">5</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-purple"><span class="badge-dot"></span>Sync ausstehend</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 2 Tagen</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="DATEV-Export starten"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Autohaus Lehmann GmbH — Step 3/5 -->
+                <tr data-mphase="qualifizierung">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="mandatierung" data-id="lehmann">Autohaus Lehmann GmbH</div>
+                    <div class="mandant-sub">Empfehlung &middot; Kapitalgesellschaft</div>
+                  </td>
+                  <td><span class="badge badge-purple">GmbH</span></td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Anfrage eingegangen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Daten erfasst"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Ausweis verifiziert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Vertrag signieren">4</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="DATEV-Sync">5</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-amber"><span class="badge-dot"></span>Vertrag vorbereiten</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 1 Tag</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Vertr&auml;ge generieren"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Dr. Petra Vogel — Step 2/5 -->
+                <tr data-mphase="qualifizierung">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="mandatierung" data-id="vogel">Dr. Petra Vogel</div>
+                    <div class="mandant-sub">Kanzlei-Check &middot; Freiberufler</div>
+                  </td>
+                  <td><span class="badge badge-green">Freiberufler</span></td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Anfrage eingegangen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Daten erfasst"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Ausweis verifizieren">3</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Vertrag">4</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="DATEV-Sync">5</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-amber"><span class="badge-dot"></span>Ausweis fehlt</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 3 Tagen</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Erinnerung senden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Schmidt Handwerk GmbH — Step 1/5 (Neu) -->
+                <tr data-mphase="neu" style="background:var(--red-light)">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="mandatierung" data-id="schmidt">Schmidt Handwerk GmbH</div>
+                    <div class="mandant-sub">Website &middot; Kapitalgesellschaft</div>
+                  </td>
+                  <td><span class="badge badge-purple">GmbH</span></td>
+                  <td>
+                    <div class="steps">
+                      <div class="step active" data-tooltip="Anfrage eingegangen">1</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">2</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">3</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">4</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">5</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-red"><span class="badge-dot"></span>Neu</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 2 Stunden</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Magic-Link senden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Lisa Kramer — Step 1/5 (Neu) -->
+                <tr data-mphase="neu" style="background:var(--red-light)">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="mandatierung" data-id="kramer">Lisa Kramer</div>
+                    <div class="mandant-sub">Empfehlung &middot; Privatperson</div>
+                  </td>
+                  <td><span class="badge badge-blue">Einkommensteuer</span></td>
+                  <td>
+                    <div class="steps">
+                      <div class="step active" data-tooltip="Anfrage eingegangen">1</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">2</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">3</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">4</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">5</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-red"><span class="badge-dot"></span>Neu</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 5 Stunden</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Magic-Link senden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 6: Becker Consulting UG — Step 1/5 (Neu) -->
+                <tr data-mphase="neu" style="background:var(--red-light)">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="mandatierung" data-id="becker">Becker Consulting UG</div>
+                    <div class="mandant-sub">Kanzlei-Check &middot; Kapitalgesellschaft</div>
+                  </td>
+                  <td><span class="badge badge-muted">UG</span></td>
+                  <td>
+                    <div class="steps">
+                      <div class="step active" data-tooltip="Anfrage eingegangen">1</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">2</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">3</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">4</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">5</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-red"><span class="badge-dot"></span>Neu</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 1 Tag</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Magic-Link senden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 7: Familie Hoffmann — Step 5/5 (Abgeschlossen) -->
+                <tr data-mphase="abgeschlossen">
+                  <td><input type="checkbox" class="checkbox" checked></td>
+                  <td>
+                    <div class="mandant-name" style="color:var(--muted-fg)" data-panel="mandatierung" data-id="hoffmann">Familie Hoffmann</div>
+                    <div class="mandant-sub">Website &middot; Zusammenveranlagung</div>
+                  </td>
+                  <td><span class="badge badge-blue">Zusammenveranlagung</span></td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Anfrage eingegangen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Daten erfasst"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Ausweis verifiziert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Vertrag signiert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="DATEV-Sync"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-green"><span class="badge-dot"></span>Abgeschlossen</span></td>
+                  <td style="font-size:12px;color:var(--green)">03. M&auml;rz 2026</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ONBOARDING-STATUS VIEW ══ -->
+      <div class="main-scroll" id="view-onboarding" style="display:none">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Onboarding-Status</div>
+            <div class="page-subtitle">Laufende Mandatierungen &mdash; Wo wird deine Aktion ben&ouml;tigt?</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-input">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Mandant suchen...
+            </div>
+            <div class="filter-spacer"></div>
+            <div class="filter-info">5 aktive Onboardings</div>
+          </div>
+
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable">Mandant</th>
+                  <th>Schritt</th>
+                  <th class="sortable">Wartend auf</th>
+                  <th class="sortable">Seit</th>
+                  <th style="width:160px">Aktion</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span style="font-weight:500">Thomas &amp; Maria Richter</span></td>
+                  <td><span class="badge badge-purple"><span class="badge-dot"></span>DATEV-Sync</span></td>
+                  <td><span class="badge badge-muted">Kanzlei</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">2 Stunden</td>
+                  <td><button class="btn btn-primary" style="font-size:12px;padding:5px 12px">Export starten</button></td>
+                </tr>
+                <tr>
+                  <td><span style="font-weight:500">Autohaus Lehmann GmbH</span></td>
+                  <td><span class="badge badge-amber"><span class="badge-dot"></span>Vertrag vorbereiten</span></td>
+                  <td><span class="badge badge-muted">Kanzlei</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">1 Tag</td>
+                  <td><button class="btn btn-primary" style="font-size:12px;padding:5px 12px">Vertr&auml;ge generieren</button></td>
+                </tr>
+                <tr>
+                  <td><span style="font-weight:500">Dr. Petra Vogel</span></td>
+                  <td><span class="badge badge-amber"><span class="badge-dot"></span>Ausweis fehlt</span></td>
+                  <td><span class="badge badge-blue">Mandant</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">3 Tage</td>
+                  <td><button class="btn btn-outline" style="font-size:12px;padding:5px 12px">Erinnerung senden</button></td>
+                </tr>
+                <tr style="background:var(--red-light)">
+                  <td><span style="font-weight:500">Schmidt Handwerk GmbH</span></td>
+                  <td><span class="badge badge-red"><span class="badge-dot"></span>Neu &mdash; unbearbeitet</span></td>
+                  <td><span class="badge badge-muted">Kanzlei</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">2 Stunden</td>
+                  <td><button class="btn btn-primary" style="font-size:12px;padding:5px 12px">Pr&uuml;fen</button></td>
+                </tr>
+                <tr>
+                  <td><span style="font-weight:500">Lisa Kramer</span></td>
+                  <td><span class="badge badge-red"><span class="badge-dot"></span>Neu &mdash; unbearbeitet</span></td>
+                  <td><span class="badge badge-muted">Kanzlei</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">5 Stunden</td>
+                  <td><button class="btn btn-primary" style="font-size:12px;padding:5px 12px">Pr&uuml;fen</button></td>
+                </tr>
+                <tr>
+                  <td><span style="font-weight:500">Becker Consulting UG</span></td>
+                  <td><span class="badge badge-red"><span class="badge-dot"></span>Neu &mdash; unbearbeitet</span></td>
+                  <td><span class="badge badge-muted">Kanzlei</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">1 Tag</td>
+                  <td><button class="btn btn-primary" style="font-size:12px;padding:5px 12px">Pr&uuml;fen</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ESt-VERSAND VIEW ══ -->
+      <div class="main-scroll" id="view-est-versand" style="display:none">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Einkommensteuer-Prozess</div>
+            <div class="page-subtitle">Veranlagungsjahr 2024 &middot; 143 Mandanten &middot; Stand: 04. M&auml;rz 2026</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="year-selector">
+              <button class="year-option">2023</button>
+              <button class="year-option active">2024</button>
+              <button class="year-option">2025</button>
+            </div>
+            <button class="btn btn-outline">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Export
+            </button>
+          </div>
+        </div>
+
+        <!-- Pipeline -->
+        <div class="pipeline-grid">
+          <div class="pipeline-card">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--amber)"></div>
+              <span class="pipeline-card-label">Schritt 1</span>
+            </div>
+            <div class="pipeline-card-value">22</div>
+            <div class="pipeline-card-sub">Unterlagen anfordern</div>
+            <div class="pipeline-progress"><div class="pipeline-progress-fill" style="width:15%;background:var(--amber)"></div></div>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--blue)"></div>
+              <span class="pipeline-card-label">Schritt 2</span>
+            </div>
+            <div class="pipeline-card-value">31</div>
+            <div class="pipeline-card-sub">ESt in Bearbeitung</div>
+            <div class="pipeline-progress"><div class="pipeline-progress-fill" style="width:22%;background:var(--blue)"></div></div>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--purple)"></div>
+              <span class="pipeline-card-label">Schritt 3</span>
+            </div>
+            <div class="pipeline-card-value">8</div>
+            <div class="pipeline-card-sub">Versandbereit</div>
+            <div class="pipeline-progress"><div class="pipeline-progress-fill" style="width:6%;background:var(--purple)"></div></div>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--indigo)"></div>
+              <span class="pipeline-card-label">Schritt 4</span>
+            </div>
+            <div class="pipeline-card-value">15</div>
+            <div class="pipeline-card-sub">Warte auf Zustimmung</div>
+            <div class="pipeline-progress"><div class="pipeline-progress-fill" style="width:10%;background:var(--indigo)"></div></div>
+          </div>
+          <div class="pipeline-card">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--green)"></div>
+              <span class="pipeline-card-label">Ergebnis</span>
+            </div>
+            <div class="pipeline-card-value" style="color:var(--green)">67</div>
+            <div class="pipeline-card-sub">Abgeschlossen</div>
+            <div class="pipeline-progress"><div class="pipeline-progress-fill" style="width:47%;background:var(--green)"></div></div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="card">
+          <div class="tabs">
+            <div class="tab active">Alle <span class="tab-count">143</span></div>
+            <div class="tab">Unterlagen <span class="tab-count">22</span></div>
+            <div class="tab">Versand <span class="tab-count">8</span></div>
+            <div class="tab">R&uuml;ckkanal <span class="tab-count">15</span></div>
+            <div class="tab">Bescheide <span class="tab-count">67</span></div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-input">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Mandant, Zustandig oder Status...
+            </div>
+            <div class="filter-btn active-filter">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Meine Mandanten
+            </div>
+            <div class="filter-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+              Filter
+            </div>
+            <div class="filter-spacer"></div>
+            <div class="filter-info">143 Mandanten &middot; 8 versandbereit</div>
+          </div>
+
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32px"></th>
+                  <th class="sortable">Mandant</th>
+                  <th class="sortable">Zustandig</th>
+                  <th>Fortschritt</th>
+                  <th class="sortable">Status</th>
+                  <th class="sortable">Letzte Aktivitat</th>
+                  <th style="width:100px">Aktionen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- ESt Row 1: Versandbereit -->
+                <tr style="background:var(--amber-light)">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="est" data-id="richter-est">Thomas &amp; Maria Richter</div>
+                    <div class="mandant-sub">Zusammenveranlagung &middot; M-2001</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div>
+                      <span class="zustaendig-name">L. Hoffmann</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Unterlagen erhalten"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="ESt erstellt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Dokumente generiert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Versandbereit">5</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Zustimmung">6</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Bescheid">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-purple"><span class="badge-dot"></span>Versandbereit</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 1 Std.</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Jetzt versenden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ESt Row 2: Warte auf Zustimmung -->
+                <tr>
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="est" data-id="vogel-est">Dr. Petra Vogel</div>
+                    <div class="mandant-sub">Einzelveranlagung &middot; M-2015</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TW</div>
+                      <span class="zustaendig-name">T. Weber</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Unterlagen erhalten"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="ESt erstellt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Dokumente generiert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Versendet"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Warte auf Zustimmung">6</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Bescheid">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-blue"><span class="badge-dot"></span>Warte auf Zustimmung</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 2 Tagen</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Erinnerung"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ESt Row 3: Unterlagen angefordert -->
+                <tr>
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="est" data-id="berg-est">Stefan &amp; Julia Berg</div>
+                    <div class="mandant-sub">Zusammenveranlagung &middot; M-2032</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#16a34a,#22d3ee)">MK</div>
+                      <span class="zustaendig-name">M. Klein</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Warte auf Unterlagen">2</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">3</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">4</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">5</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">6</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-amber"><span class="badge-dot"></span>Warte auf Unterlagen</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 5 Tagen</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Erinnerung senden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ESt Row 4: Zugestimmt -->
+                <tr>
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="est" data-id="winter-est">Claudia Winter</div>
+                    <div class="mandant-sub">Einzelveranlagung &middot; M-2008</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div>
+                      <span class="zustaendig-name">L. Hoffmann</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Zugestimmt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Bescheid">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-green"><span class="badge-dot"></span>Zugestimmt</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 1 Tag</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ESt Row 5: Abgeschlossen -->
+                <tr>
+                  <td><input type="checkbox" class="checkbox" checked></td>
+                  <td>
+                    <div class="mandant-name" style="color:var(--muted-fg)" data-panel="est" data-id="maier-est">Hans Maier</div>
+                    <div class="mandant-sub">Einzelveranlagung &middot; M-2044</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#16a34a,#22d3ee)">MK</div>
+                      <span class="zustaendig-name">M. Klein</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                      <div class="step-line done"></div>
+                      <div class="step done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-green"><span class="badge-dot"></span>Abgeschlossen</span></td>
+                  <td style="font-size:12px;color:var(--green)">15. Feb 2026</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ESt Row 6: Noch nicht gestartet -->
+                <tr>
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name" data-panel="est" data-id="jung-est">Michael &amp; Sandra Jung</div>
+                    <div class="mandant-sub">Zusammenveranlagung &middot; M-2067</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TW</div>
+                      <span class="zustaendig-name">T. Weber</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step active" data-tooltip="Unterlagen anfordern">1</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">2</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">3</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">4</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">5</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">6</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted"><span class="badge-dot"></span>Noch nicht gestartet</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">&mdash;</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Prozess starten"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                      <div class="action-btn" title="Details"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ZEITBUCHUNGEN VIEW (Platzhalter) ══ -->
+      <div class="main-scroll" id="view-zeitbuchungen" style="display:none">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Zeiterfassung</div>
+            <div class="page-subtitle">Dienstag, 04. M&auml;rz 2026 &middot; KW 10</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="btn btn-outline">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Export
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Active Timer ── -->
+        <div class="card" style="margin-bottom:24px;overflow:visible">
+          <div style="padding:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+            <!-- Timer Display -->
+            <div style="display:flex;align-items:center;gap:14px;min-width:200px">
+              <div id="timer-btn" style="width:48px;height:48px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;box-shadow:0 0 0 4px var(--green-light)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </div>
+              <div>
+                <div id="timer-display" style="font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;color:var(--green);line-height:1">02:14:37</div>
+                <div style="font-size:12px;color:var(--muted-fg);margin-top:2px">Gestartet um 09:15</div>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div style="width:1px;height:48px;background:var(--border);flex-shrink:0"></div>
+
+            <!-- Current Entry Details -->
+            <div style="flex:1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-width:0">
+              <div style="display:flex;flex-direction:column;gap:4px;min-width:160px">
+                <div style="font-size:11px;font-weight:500;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.05em">Mandant</div>
+                <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);font-size:13px;font-weight:500;background:var(--bg);cursor:pointer">
+                  <div style="width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0"></div>
+                  Schneider &amp; Partner GmbH
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:0.4"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;min-width:140px">
+                <div style="font-size:11px;font-weight:500;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.05em">T&auml;tigkeit</div>
+                <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);font-size:13px;font-weight:500;background:var(--bg);cursor:pointer">
+                  Jahresabschluss
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:0.4"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:180px">
+                <div style="font-size:11px;font-weight:500;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.05em">Beschreibung</div>
+                <div style="padding:6px 10px;border:1px solid var(--border);border-radius:calc(var(--radius) - 2px);font-size:13px;color:var(--muted-fg);background:var(--bg);cursor:text">Bilanzierung + Anhangerstellung...</div>
+              </div>
+            </div>
+
+            <!-- Billable Toggle -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="font-size:11px;font-weight:500;color:var(--muted-fg);text-transform:uppercase;letter-spacing:0.05em">Abrechenbar</div>
+              <div style="width:36px;height:20px;background:var(--green);border-radius:10px;position:relative;cursor:pointer">
+                <div style="width:16px;height:16px;background:white;border-radius:50%;position:absolute;top:2px;right:2px;box-shadow:0 1px 2px oklch(0 0 0 / 0.15)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── KPI Row + Week Chart ── -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+          <!-- KPI Cards -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="dash-card" style="border-left:3px solid var(--blue)">
+              <div class="dash-card-label">Heute</div>
+              <div class="dash-card-value" style="color:var(--blue)">5:47</div>
+              <div class="dash-card-sub">Ziel: 8:00 &middot; noch 2:13</div>
+            </div>
+            <div class="dash-card" style="border-left:3px solid var(--green)">
+              <div class="dash-card-label">Diese Woche</div>
+              <div class="dash-card-value" style="color:var(--green)">23:12</div>
+              <div class="dash-card-sub">Ziel: 40:00 &middot; 58 %</div>
+            </div>
+            <div class="dash-card" style="border-left:3px solid var(--purple)">
+              <div class="dash-card-label">Abrechenbar</div>
+              <div class="dash-card-value" style="color:var(--purple)">78 %</div>
+              <div class="dash-card-sub">18:05 von 23:12</div>
+            </div>
+            <div class="dash-card" style="border-left:3px solid var(--amber)">
+              <div class="dash-card-label">Top-Mandant</div>
+              <div class="dash-card-value" style="font-size:16px;color:var(--fg)">Schneider</div>
+              <div class="dash-card-sub">6:30 diese Woche</div>
+            </div>
+          </div>
+
+          <!-- Week Bar Chart -->
+          <div class="card" style="padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <div style="font-size:14px;font-weight:600">Wochenübersicht</div>
+              <div style="font-size:12px;color:var(--muted-fg)">KW 10 &middot; 23:12 / 40:00</div>
+            </div>
+            <div style="display:flex;gap:8px;height:140px">
+              <!-- Mo -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+                <div style="font-size:11px;font-weight:600;color:var(--green);margin-bottom:4px">8:15</div>
+                <div style="width:100%;border-radius:4px 4px 0 0;background:var(--green);flex:0 0 calc(100px * 8.25 / 10)"></div>
+                <div style="font-size:11px;font-weight:500;color:var(--muted-fg);margin-top:6px">Mo</div>
+              </div>
+              <!-- Di -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+                <div style="font-size:11px;font-weight:600;color:var(--green);margin-bottom:4px">7:30</div>
+                <div style="width:100%;border-radius:4px 4px 0 0;background:var(--green);flex:0 0 calc(100px * 7.5 / 10)"></div>
+                <div style="font-size:11px;font-weight:500;color:var(--muted-fg);margin-top:6px">Di</div>
+              </div>
+              <!-- Mi (heute) -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+                <div style="font-size:11px;font-weight:600;color:var(--blue);margin-bottom:4px">5:47</div>
+                <div style="width:100%;border-radius:4px 4px 0 0;background:var(--blue);flex:0 0 calc(100px * 5.75 / 10)"></div>
+                <div style="font-size:11px;font-weight:600;color:var(--fg);margin-top:6px">Mi</div>
+              </div>
+              <!-- Do -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+                <div style="font-size:11px;font-weight:500;color:var(--muted-fg);margin-bottom:4px">1:42</div>
+                <div style="width:100%;border-radius:4px 4px 0 0;background:var(--muted);flex:0 0 calc(100px * 1.75 / 10)"></div>
+                <div style="font-size:11px;font-weight:500;color:var(--muted-fg);margin-top:6px">Do</div>
+              </div>
+              <!-- Fr -->
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+                <div style="font-size:11px;font-weight:500;color:var(--muted-fg);margin-bottom:4px">&mdash;</div>
+                <div style="width:100%;border-radius:4px 4px 0 0;background:var(--muted);flex:0 0 4px"></div>
+                <div style="font-size:11px;font-weight:500;color:var(--muted-fg);margin-top:6px">Fr</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Time Entries Table (Today) ── -->
+        <div class="card" style="margin-bottom:24px">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Heutige Buchungen</div>
+              <div class="card-description">Mittwoch, 04. M&auml;rz 2026 &middot; 5 Eintr&auml;ge &middot; 5:47 erfasst</div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-outline" style="font-size:12px;padding:5px 12px">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+                Manuell erfassen
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:110px">Zeitraum</th>
+                  <th style="width:70px">Dauer</th>
+                  <th>Mandant</th>
+                  <th>T&auml;tigkeit</th>
+                  <th>Beschreibung</th>
+                  <th style="width:70px">Abr.</th>
+                  <th style="width:80px">Aktionen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Active entry (green highlight) -->
+                <tr style="background:var(--green-light)">
+                  <td style="font-size:12px;font-variant-numeric:tabular-nums">
+                    <div style="font-weight:600;color:var(--green)">09:15 &mdash; <span id="timer-end-time" style="animation:pulse 2s infinite">11:29</span></div>
+                  </td>
+                  <td>
+                    <span style="font-weight:600;font-variant-numeric:tabular-nums;color:var(--green)">2:14</span>
+                  </td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0"></div>
+                      <span style="font-weight:500">Schneider &amp; Partner GmbH</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Jahresabschluss</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">Bilanzierung + Anhangerstellung</td>
+                  <td style="text-align:center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Bearbeiten"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+                      <div class="action-btn" title="L&ouml;schen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Entry 2 -->
+                <tr>
+                  <td style="font-size:12px;font-variant-numeric:tabular-nums">08:30 &mdash; 09:10</td>
+                  <td><span style="font-weight:500;font-variant-numeric:tabular-nums">0:40</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--purple);flex-shrink:0"></div>
+                      <span style="font-weight:500">Autohaus Fischer KG</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Korrespondenz</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">Yousign-R&uuml;cklauf besprochen, R&uuml;ckfragen FA</td>
+                  <td style="text-align:center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Bearbeiten"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+                      <div class="action-btn" title="L&ouml;schen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Entry 3 -->
+                <tr>
+                  <td style="font-size:12px;font-variant-numeric:tabular-nums">08:00 &mdash; 08:25</td>
+                  <td><span style="font-weight:500;font-variant-numeric:tabular-nums">0:25</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--muted-fg);flex-shrink:0"></div>
+                      <span style="font-weight:500;color:var(--muted-fg)">Intern</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Team-Meeting</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">Wochenplanung, F&auml;lle besprechen</td>
+                  <td style="text-align:center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+                  </td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Bearbeiten"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+                      <div class="action-btn" title="L&ouml;schen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Break -->
+                <tr style="background:var(--muted)">
+                  <td style="font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted-fg)">12:00 &mdash; 12:30</td>
+                  <td><span style="font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted-fg)">0:30</span></td>
+                  <td colspan="3" style="font-size:12px;color:var(--muted-fg)">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+                      Mittagspause
+                    </div>
+                  </td>
+                  <td></td>
+                  <td></td>
+                </tr>
+
+                <!-- Entry 4 -->
+                <tr>
+                  <td style="font-size:12px;font-variant-numeric:tabular-nums">12:30 &mdash; 14:00</td>
+                  <td><span style="font-weight:500;font-variant-numeric:tabular-nums">1:30</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0"></div>
+                      <span style="font-weight:500">M&uuml;ller Immobilien GmbH</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Jahresabschluss</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">Kl&auml;rung Ablehnungsgr&uuml;nde, Anlage 3 korrigiert</td>
+                  <td style="text-align:center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Bearbeiten"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+                      <div class="action-btn" title="L&ouml;schen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Entry 5 -->
+                <tr>
+                  <td style="font-size:12px;font-variant-numeric:tabular-nums">14:05 &mdash; 14:23</td>
+                  <td><span style="font-weight:500;font-variant-numeric:tabular-nums">0:18</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0"></div>
+                      <span style="font-weight:500">IT Solutions Braun GmbH</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Korrespondenz</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">Erinnerung Unterlagen versendet, Telefonat</td>
+                  <td style="text-align:center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Bearbeiten"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>
+                      <div class="action-btn" title="L&ouml;schen"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer Summary -->
+          <div style="padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--muted)">
+            <div style="font-size:13px;color:var(--muted-fg)">5 Eintr&auml;ge &middot; 1 Pause</div>
+            <div style="display:flex;gap:16px;font-size:13px">
+              <div><span style="color:var(--muted-fg)">Abrechenbar:</span> <strong style="color:var(--green)">4:42</strong></div>
+              <div><span style="color:var(--muted-fg)">Intern:</span> <strong>0:25</strong></div>
+              <div><span style="color:var(--muted-fg)">Pause:</span> <strong>0:30</strong></div>
+              <div style="padding-left:16px;border-left:1px solid var(--border)"><span style="color:var(--muted-fg)">Gesamt:</span> <strong style="color:var(--fg)">5:47</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Mandant-Auswertung (This Week) ── -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Auswertung nach Mandant</div>
+              <div class="card-description">KW 10 &middot; Sortiert nach Stunden</div>
+            </div>
+          </div>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Mandant</th>
+                  <th>T&auml;tigkeit</th>
+                  <th style="width:100px">Stunden</th>
+                  <th style="width:200px">Anteil</th>
+                  <th style="width:80px">Abr.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0"></div>
+                      <span style="font-weight:500">Schneider &amp; Partner GmbH</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Jahresabschluss</span></td>
+                  <td style="font-weight:600;font-variant-numeric:tabular-nums">6:30</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;background:var(--muted);border-radius:3px;overflow:hidden">
+                        <div style="height:100%;width:28%;background:var(--blue);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;color:var(--muted-fg);min-width:28px">28%</span>
+                    </div>
+                  </td>
+                  <td style="text-align:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0"></div>
+                      <span style="font-weight:500">M&uuml;ller Immobilien GmbH</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Jahresabschluss</span></td>
+                  <td style="font-weight:600;font-variant-numeric:tabular-nums">5:15</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;background:var(--muted);border-radius:3px;overflow:hidden">
+                        <div style="height:100%;width:23%;background:var(--red);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;color:var(--muted-fg);min-width:28px">23%</span>
+                    </div>
+                  </td>
+                  <td style="text-align:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--purple);flex-shrink:0"></div>
+                      <span style="font-weight:500">Autohaus Fischer KG</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Korrespondenz</span></td>
+                  <td style="font-weight:600;font-variant-numeric:tabular-nums">3:45</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;background:var(--muted);border-radius:3px;overflow:hidden">
+                        <div style="height:100%;width:16%;background:var(--purple);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;color:var(--muted-fg);min-width:28px">16%</span>
+                    </div>
+                  </td>
+                  <td style="text-align:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0"></div>
+                      <span style="font-weight:500">IT Solutions Braun GmbH</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Korrespondenz</span></td>
+                  <td style="font-weight:600;font-variant-numeric:tabular-nums">2:40</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;background:var(--muted);border-radius:3px;overflow:hidden">
+                        <div style="height:100%;width:12%;background:var(--amber);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;color:var(--muted-fg);min-width:28px">12%</span>
+                    </div>
+                  </td>
+                  <td style="text-align:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+                      <span style="font-weight:500">B&auml;ckerei Krause OHG</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Steuerbescheid</span></td>
+                  <td style="font-weight:600;font-variant-numeric:tabular-nums">1:50</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;background:var(--muted);border-radius:3px;overflow:hidden">
+                        <div style="height:100%;width:8%;background:var(--green);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;color:var(--muted-fg);min-width:28px">8%</span>
+                    </div>
+                  </td>
+                  <td style="text-align:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:6px;height:6px;border-radius:50%;background:var(--muted-fg);flex-shrink:0"></div>
+                      <span style="font-weight:500;color:var(--muted-fg)">Intern</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Team-Meeting / Admin</span></td>
+                  <td style="font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted-fg)">3:12</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;background:var(--muted);border-radius:3px;overflow:hidden">
+                        <div style="height:100%;width:14%;background:var(--muted-fg);border-radius:3px;opacity:0.4"></div>
+                      </div>
+                      <span style="font-size:11px;color:var(--muted-fg);min-width:28px">14%</span>
+                    </div>
+                  </td>
+                  <td style="text-align:center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--border)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ MANDANTENSTAMM VIEW ══ -->
+      <div class="main-scroll" id="view-mandantenstamm" style="display:none">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Mandantenstamm</div>
+            <div class="page-subtitle">205 aktive Mandate</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-input">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Mandant suchen...
+            </div>
+            <div class="filter-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+              Typ
+            </div>
+            <div class="filter-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Zustandig
+            </div>
+            <div class="filter-spacer"></div>
+            <div class="filter-info">205 aktive Mandate</div>
+          </div>
+
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable">Mandant</th>
+                  <th>Typ</th>
+                  <th class="sortable">Zustandig</th>
+                  <th>Module aktiv</th>
+                  <th class="sortable">Letzte Aktivitat</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="mandant-name">Schneider &amp; Partner GmbH</div><div class="mandant-sub">M-1042</div></td>
+                  <td><span class="badge badge-purple">GmbH</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div><span class="zustaendig-name">L. Hoffmann</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">JA</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 2 Std.</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">Autohaus Fischer KG</div><div class="mandant-sub">M-1017</div></td>
+                  <td><span class="badge badge-muted">KG</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TW</div><span class="zustaendig-name">T. Weber</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">JA</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 3 Tagen</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">Thomas &amp; Maria Richter</div><div class="mandant-sub">M-2001</div></td>
+                  <td><span class="badge badge-blue">Einzelperson</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div><span class="zustaendig-name">L. Hoffmann</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">ESt</span><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">MAN</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 1 Std.</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">IT Solutions Braun GmbH</div><div class="mandant-sub">M-1078</div></td>
+                  <td><span class="badge badge-purple">GmbH</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#16a34a,#22d3ee)">MK</div><span class="zustaendig-name">M. Klein</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">JA</span></td>
+                  <td style="font-size:12px;color:var(--red);font-weight:500">&uuml;berf&auml;llig (5d)</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">Dr. Petra Vogel</div><div class="mandant-sub">M-2015</div></td>
+                  <td><span class="badge badge-green">Freiberufler</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TW</div><span class="zustaendig-name">T. Weber</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">ESt</span><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">MAN</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 3 Tagen</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">Dr. Weber Praxis</div><div class="mandant-sub">M-1103</div></td>
+                  <td><span class="badge badge-blue">Einzelperson</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div><span class="zustaendig-name">L. Hoffmann</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">JA</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 1 Tag</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">M&uuml;ller Immobilien GmbH</div><div class="mandant-sub">M-1041</div></td>
+                  <td><span class="badge badge-purple">GmbH</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TW</div><span class="zustaendig-name">T. Weber</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">JA</span></td>
+                  <td style="font-size:12px;color:var(--red);font-weight:500">vor 1 Tag</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">B&auml;ckerei Krause OHG</div><div class="mandant-sub">M-1156</div></td>
+                  <td><span class="badge badge-muted">OHG</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#16a34a,#22d3ee)">MK</div><span class="zustaendig-name">M. Klein</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">JA</span></td>
+                  <td style="font-size:12px;color:var(--green)">12. Feb 2026</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">Restaurant Napoli GbR</div><div class="mandant-sub">M-1134</div></td>
+                  <td><span class="badge badge-muted">GbR</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TW</div><span class="zustaendig-name">T. Weber</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">JA</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">&mdash;</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">Architekturb&uuml;ro Stein GmbH</div><div class="mandant-sub">M-1091</div></td>
+                  <td><span class="badge badge-purple">GmbH</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div><span class="zustaendig-name">L. Hoffmann</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">JA</span><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">ESt</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">Heute</td>
+                  <td><span class="badge badge-green" style="font-size:11px">Aktiv</span></td>
+                </tr>
+                <tr>
+                  <td><div class="mandant-name">Schmidt Handwerk GmbH</div><div class="mandant-sub">M-3001</div></td>
+                  <td><span class="badge badge-purple">GmbH</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#16a34a,#22d3ee)">MK</div><span class="zustaendig-name">M. Klein</span></div></td>
+                  <td><span class="badge badge-muted" style="font-size:10px;padding:1px 6px;margin-right:4px">MAN</span></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 2 Std.</td>
+                  <td><span class="badge badge-amber" style="font-size:11px">Onboarding</span></td>
+                </tr>
+                <tr style="opacity:0.5">
+                  <td><div class="mandant-name">Altmann Consulting e.K.</div><div class="mandant-sub">M-0892</div></td>
+                  <td><span class="badge badge-muted">e.K.</span></td>
+                  <td><div class="zustaendig"><div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div><span class="zustaendig-name">L. Hoffmann</span></div></td>
+                  <td>&mdash;</td>
+                  <td style="font-size:12px;color:var(--muted-fg)">14. Nov 2025</td>
+                  <td><span class="badge badge-muted" style="font-size:11px">Inaktiv</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- ── Overlay + Side Panel ── -->
       <div class="side-panel-overlay" id="panel-overlay"></div>
       <aside class="side-panel" id="side-panel">
@@ -2064,57 +3563,87 @@
 </div>
 
 <script>
+var switchView; // global for onclick handlers in dashboard
+
+// ── Dashboard Breakdown Popovers ──
+function toggleBreakdown(e, id) {
+  // Don't toggle if clicking a breakdown row (let it navigate)
+  if (e.target.closest('.dash-breakdown-row')) return;
+  e.stopPropagation();
+  var el = document.getElementById(id);
+  var wasOpen = el.classList.contains('open');
+  // Close all breakdowns first
+  document.querySelectorAll('.dash-card-breakdown').forEach(function(b) { b.classList.remove('open'); });
+  if (!wasOpen) el.classList.add('open');
+}
+// ── Compliance VZ Toggle ──
+var vzHidden = false;
+function toggleCompletedVZ() {
+  vzHidden = !vzHidden;
+  var rows = document.querySelectorAll('#compliance-vz-list > [data-vz-pct]');
+  rows.forEach(function(r) {
+    if (r.getAttribute('data-vz-pct') === '100') {
+      r.style.display = vzHidden ? 'none' : '';
+    }
+  });
+  document.getElementById('compliance-toggle').textContent = vzHidden ? 'Erledigte einblenden' : 'Erledigte ausblenden';
+}
+
+// Close breakdowns when clicking outside
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.dash-card.has-breakdown')) {
+    document.querySelectorAll('.dash-card-breakdown').forEach(function(b) { b.classList.remove('open'); });
+  }
+});
+
 (function() {
+  // ── JA-Versand Tab/Filter Logic ──
   var tabs = document.querySelectorAll('#phase-tabs .tab');
-  var cards = document.querySelectorAll('.pipeline-card[data-filter]');
-  var rows = document.querySelectorAll('tbody tr[data-phase]');
-  var info = document.querySelector('.filter-info');
+  var cards = document.querySelectorAll('#view-ja-versand .pipeline-card[data-filter]');
+  var rows = document.querySelectorAll('#view-ja-versand tbody tr[data-phase]');
+  var info = document.querySelector('#view-ja-versand .filter-info');
   var labels = { 'alle': '205 Mandanten', 'ja-anfang': '18 Mandanten', 'versand': '12 Mandanten', 'rueckkanal': '8 Mandanten', 'bescheide': '5 Mandanten' };
 
   function applyFilter(filter, clickedCard) {
-    // Update tabs
     tabs.forEach(function(t) { t.classList.remove('active'); });
     tabs.forEach(function(t) {
       if (t.getAttribute('data-filter') === filter) t.classList.add('active');
     });
-
-    // Update pipeline cards: only highlight the clicked card
     cards.forEach(function(c) { c.classList.remove('active'); });
-    if (filter !== 'alle' && clickedCard) {
-      clickedCard.classList.add('active');
-    }
-
-    // Filter table rows
+    if (filter !== 'alle' && clickedCard) clickedCard.classList.add('active');
     var visible = 0;
     rows.forEach(function(row) {
-      if (filter === 'alle' || row.getAttribute('data-phase') === filter) {
-        row.style.display = '';
-        visible++;
-      } else {
-        row.style.display = 'none';
-      }
+      if (filter === 'alle' || row.getAttribute('data-phase') === filter) { row.style.display = ''; visible++; }
+      else { row.style.display = 'none'; }
     });
-
     if (info) info.textContent = (labels[filter] || visible + ' Mandanten') + ' angezeigt';
   }
 
-  // Tab clicks
   tabs.forEach(function(tab) {
-    tab.addEventListener('click', function() {
-      applyFilter(tab.getAttribute('data-filter'));
-    });
+    tab.addEventListener('click', function() { applyFilter(tab.getAttribute('data-filter')); });
   });
-
-  // Pipeline card clicks (toggle: click again to reset to "alle")
   cards.forEach(function(card) {
     card.addEventListener('click', function() {
       var filter = card.getAttribute('data-filter');
-      var isActive = card.classList.contains('active');
-      applyFilter(isActive ? 'alle' : filter, card);
+      applyFilter(card.classList.contains('active') ? 'alle' : filter, card);
     });
   });
 
-  // ── Side Panel (slide-over) ──
+  // ── Neue Mandate Tab/Filter Logic ──
+  var mTabs = document.querySelectorAll('#mandate-tabs .tab');
+  var mRows = document.querySelectorAll('#view-neue-mandate tbody tr[data-mphase]');
+  mTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      mTabs.forEach(function(t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      var f = tab.getAttribute('data-mfilter');
+      mRows.forEach(function(row) {
+        row.style.display = (f === 'alle' || row.getAttribute('data-mphase') === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // ── Side Panel ──
   var panel = document.getElementById('side-panel');
   var overlay = document.getElementById('panel-overlay');
   var closeBtn = document.getElementById('panel-close');
@@ -2128,171 +3657,137 @@
   var svgFolder = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>';
   var svgExt = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;color:var(--muted-fg)"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>';
 
+  // ── JA-Versand Mandanten Data ──
   var mandanten = {
     'Schneider & Partner GmbH': {
       nr: 'M-1042', typ: 'Holding', zustaendig: 'L. Hoffmann', status: 'Versandbereit', badgeClass: 'badge-purple', slug: 'Schneider',
-      steuerarten: [
-        { art: 'KSt', status: 'offen', badge: 'badge-muted' },
-        { art: 'GewSt', status: 'offen', badge: 'badge-muted' },
-        { art: 'USt', status: 'offen', badge: 'badge-muted' }
-      ],
+      steuerarten: [{ art: 'KSt', status: 'offen', badge: 'badge-muted' },{ art: 'GewSt', status: 'offen', badge: 'badge-muted' },{ art: 'USt', status: 'offen', badge: 'badge-muted' }],
       bescheid: null,
       aktion: { bg: 'var(--amber-light)', color: 'var(--amber)', text: 'Alle Dokumente sind generiert und bereit fur den Versand an den Mandanten via E-Mail/Yousign.', btn: 'JA-Paket jetzt versenden', btnBg: 'var(--amber)' },
-      docs: [
-        { name: 'Jahresabschluss_2024_Schneider.pdf', meta: '842 KB &middot; mit Wasserzeichen' },
-        { name: 'Zustimmungserklaerung_2024.pdf', meta: '124 KB &middot; generiert' },
-        { name: 'Vollstaendigkeitserklaerung_2024.pdf', meta: '98 KB &middot; generiert' },
-        { name: 'Gesellschafterbeschluss_2024.pdf', meta: '67 KB &middot; generiert' },
-        { name: 'AGB_PMPTax.pdf', meta: '156 KB &middot; angehangt', muted: true }
-      ],
-      log: [
-        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB &middot; Automatisch', date: '28.02.2026 12:14' },
-        { dot: 'green', icon: 'check', text: 'JA erstellt und freigegeben', meta: 'L. Hoffmann', date: '27.02.2026 16:45' },
-        { dot: 'green', icon: 'check', text: 'Unterlagen erhalten', meta: 'Status manuell gesetzt von L. Hoffmann', date: '15.02.2026 09:22' },
-        { dot: 'blue', icon: 'send', text: 'Unterlagen angefordert per E-Mail', meta: 'An: h.schneider@schneider-partner.de &middot; Automatisch', date: '20.01.2026 10:00' },
-        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
-      ]
+      docs: [{ name: 'Jahresabschluss_2024_Schneider.pdf', meta: '842 KB &middot; mit Wasserzeichen' },{ name: 'Zustimmungserklaerung_2024.pdf', meta: '124 KB &middot; generiert' },{ name: 'Vollstaendigkeitserklaerung_2024.pdf', meta: '98 KB &middot; generiert' },{ name: 'Gesellschafterbeschluss_2024.pdf', meta: '67 KB &middot; generiert' },{ name: 'AGB_Kanzlei.pdf', meta: '156 KB &middot; angehangt', muted: true }],
+      log: [{ dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB &middot; Automatisch', date: '28.02.2026 12:14' },{ dot: 'green', icon: 'check', text: 'JA erstellt und freigegeben', meta: 'L. Hoffmann', date: '27.02.2026 16:45' },{ dot: 'green', icon: 'check', text: 'Unterlagen erhalten', meta: 'Status manuell gesetzt von L. Hoffmann', date: '15.02.2026 09:22' },{ dot: 'blue', icon: 'send', text: 'Unterlagen angefordert per E-Mail', meta: 'An: h.schneider@schneider-partner.de &middot; Automatisch', date: '20.01.2026 10:00' },{ dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }]
     },
     'Autohaus Fischer KG': {
       nr: 'M-1017', typ: 'OpCo', zustaendig: 'T. Weber', status: 'Warte auf Zustimmung', badgeClass: 'badge-blue', slug: 'Fischer',
-      steuerarten: [
-        { art: 'KSt', status: 'offen', badge: 'badge-muted' },
-        { art: 'GewSt', status: 'offen', badge: 'badge-muted' }
-      ],
+      steuerarten: [{ art: 'KSt', status: 'offen', badge: 'badge-muted' },{ art: 'GewSt', status: 'offen', badge: 'badge-muted' }],
       bescheid: null,
       aktion: { bg: 'var(--blue-light)', color: 'var(--blue)', text: 'JA-Paket wurde am 25.02. versendet. Warte auf Zustimmung des Mandanten via Yousign.', btn: 'Erinnerung senden', btnBg: 'var(--blue)' },
-      docs: [
-        { name: 'Jahresabschluss_2024_Fischer.pdf', meta: '756 KB &middot; versendet (ohne Wasserzeichen)' },
-        { name: 'Zustimmungserklaerung_2024.pdf', meta: '124 KB &middot; zur Signatur' },
-        { name: 'Vollstaendigkeitserklaerung_2024.pdf', meta: '98 KB &middot; zur Signatur' },
-        { name: 'AGB_PMPTax.pdf', meta: '156 KB &middot; angehangt', muted: true }
-      ],
-      log: [
-        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet via Yousign', meta: 'An: fischer@autohaus-fischer.de &middot; Automatisch', date: '25.02.2026 09:15' },
-        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '24.02.2026 14:30' },
-        { dot: 'green', icon: 'check', text: 'JA erstellt und freigegeben', meta: 'T. Weber', date: '23.02.2026 11:00' },
-        { dot: 'green', icon: 'check', text: 'Unterlagen erhalten', meta: 'Status manuell gesetzt von T. Weber', date: '10.02.2026 08:45' },
-        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
-      ]
+      docs: [{ name: 'Jahresabschluss_2024_Fischer.pdf', meta: '756 KB &middot; versendet (ohne Wasserzeichen)' },{ name: 'Zustimmungserklaerung_2024.pdf', meta: '124 KB &middot; zur Signatur' },{ name: 'Vollstaendigkeitserklaerung_2024.pdf', meta: '98 KB &middot; zur Signatur' },{ name: 'AGB_Kanzlei.pdf', meta: '156 KB &middot; angehangt', muted: true }],
+      log: [{ dot: 'blue', icon: 'send', text: 'JA-Paket versendet via Yousign', meta: 'An: fischer@autohaus-fischer.de &middot; Automatisch', date: '25.02.2026 09:15' },{ dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '24.02.2026 14:30' },{ dot: 'green', icon: 'check', text: 'JA erstellt und freigegeben', meta: 'T. Weber', date: '23.02.2026 11:00' },{ dot: 'green', icon: 'check', text: 'Unterlagen erhalten', meta: 'Status manuell gesetzt von T. Weber', date: '10.02.2026 08:45' },{ dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }]
     },
     'IT Solutions Braun GmbH': {
       nr: 'M-1078', typ: 'OpCo', zustaendig: 'M. Klein', status: 'Warte auf Unterlagen', badgeClass: 'badge-amber', slug: 'Braun',
-      steuerarten: [
-        { art: 'KSt', status: 'offen', badge: 'badge-muted' },
-        { art: 'GewSt', status: 'offen', badge: 'badge-muted' }
-      ],
+      steuerarten: [{ art: 'KSt', status: 'offen', badge: 'badge-muted' },{ art: 'GewSt', status: 'offen', badge: 'badge-muted' }],
       bescheid: null,
       aktion: { bg: 'var(--red-light)', color: 'var(--red)', text: 'Unterlagen wurden am 20.01. angefordert. Frist uberschritten seit 5 Tagen. Erinnerung empfohlen.', btn: 'Erinnerung senden', btnBg: 'var(--red)' },
       docs: [],
-      log: [
-        { dot: 'blue', icon: 'send', text: 'Unterlagen angefordert per E-Mail', meta: 'An: info@it-braun.de &middot; Automatisch', date: '20.01.2026 10:00' },
-        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
-      ]
+      log: [{ dot: 'blue', icon: 'send', text: 'Unterlagen angefordert per E-Mail', meta: 'An: info@it-braun.de &middot; Automatisch', date: '20.01.2026 10:00' },{ dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }]
     },
     'Dr. Weber Praxis': {
       nr: 'M-1103', typ: 'Einzelunternehmen', zustaendig: 'L. Hoffmann', status: 'Zugestimmt', badgeClass: 'badge-green', slug: 'Weber',
-      steuerarten: [
-        { art: 'ESt', status: 'offen', badge: 'badge-muted' }
-      ],
+      steuerarten: [{ art: 'ESt', status: 'offen', badge: 'badge-muted' }],
       bescheid: null,
       aktion: { bg: 'var(--green-light)', color: 'var(--green)', text: 'Mandant hat am 27.02. zugestimmt. Finale Dokumente ohne Wasserzeichen archiviert. Warte auf Steuerbescheid vom FA.', btn: 'Bescheid als erhalten markieren', btnBg: 'var(--green)' },
-      docs: [
-        { name: 'Jahresabschluss_2024_Weber.pdf', meta: '612 KB &middot; final (ohne Wasserzeichen)' },
-        { name: 'Zustimmungserklaerung_2024_signiert.pdf', meta: '198 KB &middot; signiert via Yousign' },
-        { name: 'Vollstaendigkeitserklaerung_2024_signiert.pdf', meta: '145 KB &middot; signiert via Yousign' }
-      ],
-      log: [
-        { dot: 'green', icon: 'check', text: 'Zustimmung erhalten &ndash; signiert', meta: 'Via Yousign &middot; Automatisch archiviert', date: '27.02.2026 14:22' },
-        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet via Yousign', meta: 'An: praxis@dr-weber.de', date: '20.02.2026 10:00' },
-        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '19.02.2026 16:10' },
-        { dot: 'green', icon: 'check', text: 'JA erstellt und freigegeben', meta: 'L. Hoffmann', date: '18.02.2026 09:30' },
-        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
-      ]
+      docs: [{ name: 'Jahresabschluss_2024_Weber.pdf', meta: '612 KB &middot; final (ohne Wasserzeichen)' },{ name: 'Zustimmungserklaerung_2024_signiert.pdf', meta: '198 KB &middot; signiert via Yousign' },{ name: 'Vollstaendigkeitserklaerung_2024_signiert.pdf', meta: '145 KB &middot; signiert via Yousign' }],
+      log: [{ dot: 'green', icon: 'check', text: 'Zustimmung erhalten &ndash; signiert', meta: 'Via Yousign &middot; Automatisch archiviert', date: '27.02.2026 14:22' },{ dot: 'blue', icon: 'send', text: 'JA-Paket versendet via Yousign', meta: 'An: praxis@dr-weber.de', date: '20.02.2026 10:00' },{ dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '19.02.2026 16:10' },{ dot: 'green', icon: 'check', text: 'JA erstellt und freigegeben', meta: 'L. Hoffmann', date: '18.02.2026 09:30' },{ dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }]
     },
     'Muller Immobilien GmbH': {
       nr: 'M-1041', typ: 'Holding', zustaendig: 'T. Weber', status: 'Abgelehnt', badgeClass: 'badge-red', slug: 'Mueller',
-      steuerarten: [
-        { art: 'KSt', status: 'offen', badge: 'badge-muted' },
-        { art: 'GewSt', status: 'offen', badge: 'badge-muted' },
-        { art: 'USt', status: 'offen', badge: 'badge-muted' }
-      ],
+      steuerarten: [{ art: 'KSt', status: 'offen', badge: 'badge-muted' },{ art: 'GewSt', status: 'offen', badge: 'badge-muted' },{ art: 'USt', status: 'offen', badge: 'badge-muted' }],
       bescheid: null,
       aktion: { bg: 'var(--red-light)', color: 'var(--red)', text: 'Mandant hat den Jahresabschluss am 27.02. abgelehnt. Klarung und Korrektur erforderlich.', btn: 'Klarung einleiten', btnBg: 'var(--red)' },
-      docs: [
-        { name: 'Jahresabschluss_2024_Mueller.pdf', meta: '901 KB &middot; abgelehnt' },
-        { name: 'Zustimmungserklaerung_2024.pdf', meta: '124 KB &middot; nicht signiert' }
-      ],
-      log: [
-        { dot: 'red', icon: 'info', text: 'Zustimmung abgelehnt durch Mandant', meta: 'Grund: "Zahlen in Anlage 3 prufen"', date: '27.02.2026 11:05' },
-        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet via Yousign', meta: 'An: mueller@mueller-immo.de', date: '22.02.2026 09:00' },
-        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '21.02.2026 15:40' },
-        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
-      ]
+      docs: [{ name: 'Jahresabschluss_2024_Mueller.pdf', meta: '901 KB &middot; abgelehnt' },{ name: 'Zustimmungserklaerung_2024.pdf', meta: '124 KB &middot; nicht signiert' }],
+      log: [{ dot: 'red', icon: 'info', text: 'Zustimmung abgelehnt durch Mandant', meta: 'Grund: "Zahlen in Anlage 3 prufen"', date: '27.02.2026 11:05' },{ dot: 'blue', icon: 'send', text: 'JA-Paket versendet via Yousign', meta: 'An: mueller@mueller-immo.de', date: '22.02.2026 09:00' },{ dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '21.02.2026 15:40' },{ dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }]
     },
     'Backerei Krause OHG': {
       nr: 'M-1156', typ: 'OpCo', zustaendig: 'M. Klein', status: 'Abgeschlossen', badgeClass: 'badge-green', slug: 'Krause',
-      steuerarten: [
-        { art: 'KSt', status: 'geprüft ok', badge: 'badge-green' },
-        { art: 'GewSt', status: 'geprüft ok', badge: 'badge-green' }
-      ],
-      bescheid: { status: 'ok', label: 'Geprüft – ok', date: '12.02.2026', badge: 'badge-green' },
+      steuerarten: [{ art: 'KSt', status: 'gepr\u00fcft ok', badge: 'badge-green' },{ art: 'GewSt', status: 'gepr\u00fcft ok', badge: 'badge-green' }],
+      bescheid: { status: 'ok', label: 'Gepr\u00fcft \u2013 ok', date: '12.02.2026', badge: 'badge-green' },
       aktion: null,
-      docs: [
-        { name: 'Jahresabschluss_2024_Krause.pdf', meta: '534 KB &middot; final archiviert' },
-        { name: 'Zustimmungserklaerung_2024_signiert.pdf', meta: '178 KB &middot; signiert' },
-        { name: 'Steuerbescheid_2024_KSt.pdf', meta: '234 KB &middot; gepruft ok' },
-        { name: 'Steuerbescheid_2024_GewSt.pdf', meta: '198 KB &middot; gepruft ok' }
-      ],
-      log: [
-        { dot: 'green', icon: 'check', text: 'Bescheide gepruft und an Mandant versendet', meta: 'M. Klein', date: '12.02.2026 10:30' },
-        { dot: 'green', icon: 'check', text: 'Steuerbescheide vom FA erhalten', meta: 'KSt + GewSt 2024', date: '10.02.2026 08:00' },
-        { dot: 'green', icon: 'check', text: 'Zustimmung erhalten &ndash; signiert', meta: 'Via Yousign &middot; Automatisch archiviert', date: '28.01.2026 16:00' },
-        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet', meta: 'An: krause@baeckerei-krause.de', date: '22.01.2026 09:00' },
-        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
-      ]
+      docs: [{ name: 'Jahresabschluss_2024_Krause.pdf', meta: '534 KB &middot; final archiviert' },{ name: 'Zustimmungserklaerung_2024_signiert.pdf', meta: '178 KB &middot; signiert' },{ name: 'Steuerbescheid_2024_KSt.pdf', meta: '234 KB &middot; gepruft ok' },{ name: 'Steuerbescheid_2024_GewSt.pdf', meta: '198 KB &middot; gepruft ok' }],
+      log: [{ dot: 'green', icon: 'check', text: 'Bescheide gepruft und an Mandant versendet', meta: 'M. Klein', date: '12.02.2026 10:30' },{ dot: 'green', icon: 'check', text: 'Steuerbescheide vom FA erhalten', meta: 'KSt + GewSt 2024', date: '10.02.2026 08:00' },{ dot: 'green', icon: 'check', text: 'Zustimmung erhalten &ndash; signiert', meta: 'Via Yousign &middot; Automatisch archiviert', date: '28.01.2026 16:00' },{ dot: 'blue', icon: 'send', text: 'JA-Paket versendet', meta: 'An: krause@baeckerei-krause.de', date: '22.01.2026 09:00' },{ dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }]
     },
     'Restaurant Napoli GbR': {
       nr: 'M-1134', typ: 'OpCo', zustaendig: 'T. Weber', status: 'Noch nicht gestartet', badgeClass: 'badge-muted', slug: 'Napoli',
-      steuerarten: [
-        { art: 'GewSt', status: 'offen', badge: 'badge-muted' }
-      ],
+      steuerarten: [{ art: 'GewSt', status: 'offen', badge: 'badge-muted' }],
       bescheid: null,
       aktion: { bg: 'var(--muted)', color: 'var(--fg)', text: 'Der JA-Prozess wurde noch nicht gestartet. Unterlagen mussen beim Mandanten angefordert werden.', btn: 'Prozess starten', btnBg: 'var(--primary)' },
       docs: [],
-      log: [
-        { dot: 'muted', icon: 'info', text: 'JA-Prozess angelegt fur Veranlagungsjahr 2024', meta: 'Automatisch generiert &middot; Warte auf Start', date: '15.01.2026 08:00' }
-      ]
+      log: [{ dot: 'muted', icon: 'info', text: 'JA-Prozess angelegt fur Veranlagungsjahr 2024', meta: 'Automatisch generiert &middot; Warte auf Start', date: '15.01.2026 08:00' }]
     },
     'Architekturburo Stein GmbH': {
-      nr: 'M-1091', typ: 'OpCo', zustaendig: 'L. Hoffmann', status: 'Bescheid prüfen', badgeClass: 'badge-amber', slug: 'Stein',
-      steuerarten: [
-        { art: 'ESt', status: 'erhalten', badge: 'badge-amber' }
-      ],
-      bescheid: { status: 'erhalten', label: 'Erhalten – Prüfung ausstehend', date: '28.02.2026', badge: 'badge-amber' },
-      aktion: { bg: 'var(--amber-light)', color: 'var(--amber)', text: 'Steuerbescheid vom FA eingetroffen. Bitte prüfen und Ergebnis dokumentieren.', btn: 'Als geprüft markieren', btnBg: 'var(--amber)' },
-      docs: [
-        { name: 'Jahresabschluss_2024_Stein.pdf', meta: '678 KB &middot; final archiviert' },
-        { name: 'Zustimmungserklaerung_2024_signiert.pdf', meta: '156 KB &middot; signiert' },
-        { name: 'Steuerbescheid_2024_ESt.pdf', meta: '312 KB &middot; neu eingetroffen' }
-      ],
-      log: [
-        { dot: 'amber', icon: 'info', text: 'Steuerbescheid vom FA eingetroffen', meta: 'ESt 2024 &middot; Pruefung ausstehend', date: '28.02.2026 08:00' },
-        { dot: 'green', icon: 'check', text: 'Zustimmung erhalten &ndash; signiert', meta: 'Via Yousign', date: '15.02.2026 13:20' },
-        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet', meta: 'An: stein@architektur-stein.de', date: '08.02.2026 10:00' },
-        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '07.02.2026 16:00' },
-        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
-      ]
+      nr: 'M-1091', typ: 'OpCo', zustaendig: 'L. Hoffmann', status: 'Bescheid pr\u00fcfen', badgeClass: 'badge-amber', slug: 'Stein',
+      steuerarten: [{ art: 'ESt', status: 'erhalten', badge: 'badge-amber' }],
+      bescheid: { status: 'erhalten', label: 'Erhalten \u2013 Pr\u00fcfung ausstehend', date: '28.02.2026', badge: 'badge-amber' },
+      aktion: { bg: 'var(--amber-light)', color: 'var(--amber)', text: 'Steuerbescheid vom FA eingetroffen. Bitte pr\u00fcfen und Ergebnis dokumentieren.', btn: 'Als gepr\u00fcft markieren', btnBg: 'var(--amber)' },
+      docs: [{ name: 'Jahresabschluss_2024_Stein.pdf', meta: '678 KB &middot; final archiviert' },{ name: 'Zustimmungserklaerung_2024_signiert.pdf', meta: '156 KB &middot; signiert' },{ name: 'Steuerbescheid_2024_ESt.pdf', meta: '312 KB &middot; neu eingetroffen' }],
+      log: [{ dot: 'amber', icon: 'info', text: 'Steuerbescheid vom FA eingetroffen', meta: 'ESt 2024 &middot; Pruefung ausstehend', date: '28.02.2026 08:00' },{ dot: 'green', icon: 'check', text: 'Zustimmung erhalten &ndash; signiert', meta: 'Via Yousign', date: '15.02.2026 13:20' },{ dot: 'blue', icon: 'send', text: 'JA-Paket versendet', meta: 'An: stein@architektur-stein.de', date: '08.02.2026 10:00' },{ dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '07.02.2026 16:00' },{ dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }]
     }
   };
 
-  function renderPanel(name) {
+  // ── Mandatierung Panel Data ──
+  var mandatierungData = {
+    'richter': {
+      name: 'Thomas & Maria Richter',
+      stammdaten: [
+        ['Name', 'Thomas Richter & Maria Richter'],
+        ['Adresse', 'Bahnhofstra\u00dfe 12, 80335 M\u00fcnchen'],
+        ['Geburtsdatum', '14.03.1978 / 22.07.1981'],
+        ['Steuer-ID', '12 345 678 901 / 12 345 678 902'],
+        ['Finanzamt', 'M\u00fcnchen I'],
+        ['IBAN', 'DE89 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 4321'],
+        ['Vorberater', 'StB Meier, Kanzlei Meier & S\u00f6hne'],
+        ['Mandats-Profil', 'Einkommensteuer Zusammenveranlagung']
+      ],
+      ehepartner: { name: 'Maria Richter', steuerId: '12 345 678 902', identStatus: 'Verifiziert \u2713' },
+      compliance: { ausweis: 'Hochgeladen \u2713', gwg: 'Durchgef\u00fchrt \u2713 \u2014 02.03.2026' },
+      vertrag: {
+        docs: ['Steuerberatungsvertrag.pdf', 'Verg\u00fctungsvereinbarung.pdf', 'Vollmacht.pdf', 'SEPA-Mandat.pdf'],
+        signatur: 'Signiert am 03.03.2026 via Yousign'
+      },
+      datev: { status: 'Export ausstehend', dms: '\u2014', vollmacht: 'Export bereit' },
+      aktion: { bg: 'var(--purple-light)', color: 'var(--purple)', text: 'Vertrag signiert. Daten k\u00f6nnen nach DATEV \u00fcbertragen werden.', btn: 'DATEV-Export starten' },
+      log: [
+        { dot: 'green', icon: 'check', text: 'Vertrag signiert \u2014 Via Yousign \u00b7 Thomas Richter', date: '03.03.2026 11:20' },
+        { dot: 'green', icon: 'check', text: 'Vertrag signiert \u2014 Via Yousign \u00b7 Maria Richter', date: '03.03.2026 10:45' },
+        { dot: 'blue', icon: 'send', text: 'Vertragspaket versendet \u2014 An: richter@email.de', date: '02.03.2026 16:00' },
+        { dot: 'green', icon: 'check', text: 'Ausweis verifiziert \u2014 Maria Richter', date: '02.03.2026 14:30' },
+        { dot: 'green', icon: 'check', text: 'Ausweis verifiziert \u2014 Thomas Richter', date: '02.03.2026 14:15' },
+        { dot: 'green', icon: 'check', text: 'Datenerfassung abgeschlossen \u2014 Zusammenveranlagung erkannt', date: '02.03.2026 13:00' },
+        { dot: 'muted', icon: 'send', text: 'Magic-Link gesendet \u2014 An: richter@email.de', date: '01.03.2026 09:00' },
+        { dot: 'muted', icon: 'info', text: 'Mandatsanfrage eingegangen \u2014 Quelle: Website \u00b7 Profil: ESt Arbeitnehmer', date: '01.03.2026 08:30' }
+      ]
+    },
+    'lehmann': {
+      name: 'Autohaus Lehmann GmbH',
+      stammdaten: [['Name', 'Autohaus Lehmann GmbH'],['Adresse', 'Industriestr. 45, 70173 Stuttgart'],['HRB', 'HRB 745123 AG Stuttgart'],['Steuer-Nr.', '08/123/45678'],['Finanzamt', 'Stuttgart III'],['IBAN', 'DE44 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 8765'],['Vorberater', 'StB Schmidt, Kanzlei Schmidt & Co'],['Mandats-Profil', 'GmbH \u2014 Kapitalgesellschaft']],
+      ehepartner: null,
+      compliance: { ausweis: 'Hochgeladen \u2713 (GF: M. Lehmann)', gwg: 'Durchgef\u00fchrt \u2713 \u2014 01.03.2026' },
+      vertrag: { docs: ['Steuerberatungsvertrag.pdf', 'Verg\u00fctungsvereinbarung.pdf', 'Vollmacht.pdf'], signatur: 'Ausstehend' },
+      datev: { status: '\u2014', dms: '\u2014', vollmacht: '\u2014' },
+      aktion: { bg: 'var(--amber-light)', color: 'var(--amber)', text: 'Alle Daten vollst\u00e4ndig. Vertragsdokumente k\u00f6nnen generiert werden.', btn: 'Vertr\u00e4ge generieren & senden' },
+      log: [
+        { dot: 'green', icon: 'check', text: 'Ausweis verifiziert \u2014 GF M. Lehmann', date: '01.03.2026 15:00' },
+        { dot: 'green', icon: 'check', text: 'Datenerfassung abgeschlossen', date: '01.03.2026 12:00' },
+        { dot: 'muted', icon: 'send', text: 'Magic-Link gesendet \u2014 An: lehmann@autohaus-lehmann.de', date: '28.02.2026 10:00' },
+        { dot: 'muted', icon: 'info', text: 'Mandatsanfrage eingegangen \u2014 Quelle: Empfehlung', date: '28.02.2026 09:00' }
+      ]
+    },
+    'schmidt': {
+      name: 'Schmidt Handwerk GmbH',
+      stammdaten: [['Name', 'Schmidt Handwerk GmbH'],['Quelle', 'Website-Formular'],['Eingegangen', '04.03.2026 11:30']],
+      ehepartner: null, compliance: { ausweis: 'Ausstehend', gwg: 'Offen' },
+      vertrag: { docs: [], signatur: '\u2014' }, datev: { status: '\u2014', dms: '\u2014', vollmacht: '\u2014' },
+      aktion: { bg: 'var(--red-light)', color: 'var(--red)', text: 'Mandatsanfrage pr\u00fcfen und Einladungslink senden', btn: 'Magic-Link senden' },
+      log: [{ dot: 'muted', icon: 'info', text: 'Mandatsanfrage eingegangen \u2014 Quelle: Website \u00b7 Profil: GmbH', date: '04.03.2026 11:30' }]
+    }
+  };
+
+  function renderJAPanel(name) {
     var m = mandanten[name];
     if (!m) return;
     pTitle.textContent = name;
-
     var html = '';
-
-    // Stammdaten
     html += '<div class="panel-section"><div class="panel-section-title">Stammdaten</div><ul class="kv-list">';
     html += '<li class="kv-item"><span class="kv-label">Mandant-Nr.</span><span class="kv-value">' + m.nr + '</span></li>';
     html += '<li class="kv-item"><span class="kv-label">Typ</span><span class="kv-value">' + m.typ + '</span></li>';
@@ -2300,84 +3795,103 @@
     html += '<li class="kv-item"><span class="kv-label">Veranlagungsjahr</span><span class="kv-value">2024</span></li>';
     html += '<li class="kv-item"><span class="kv-label">Status</span><span class="badge ' + m.badgeClass + '" style="font-size:11px"><span class="badge-dot"></span>' + m.status + '</span></li>';
     html += '</ul></div>';
-
-    // Steuerarten
     if (m.steuerarten && m.steuerarten.length > 0) {
-      html += '<div class="panel-section"><div class="panel-section-title">Steuerarten</div>';
-      html += '<div style="display:flex;flex-direction:column;gap:6px">';
+      html += '<div class="panel-section"><div class="panel-section-title">Steuerarten</div><div style="display:flex;flex-direction:column;gap:6px">';
       m.steuerarten.forEach(function(s) {
-        html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--muted);border-radius:calc(var(--radius) - 2px)">';
-        html += '<span style="font-size:13px;font-weight:600">' + s.art + '</span>';
-        html += '<span class="badge ' + s.badge + '" style="font-size:11px"><span class="badge-dot"></span>' + s.status + '</span>';
-        html += '</div>';
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--muted);border-radius:calc(var(--radius) - 2px)"><span style="font-size:13px;font-weight:600">' + s.art + '</span><span class="badge ' + s.badge + '" style="font-size:11px"><span class="badge-dot"></span>' + s.status + '</span></div>';
       });
       html += '</div></div>';
     }
-
-    // Bescheid-Status
     if (m.bescheid) {
       var bIcon = m.bescheid.status === 'ok' ? svgCheck : svgInfo;
-      var bBg = m.bescheid.status === 'ok' ? 'var(--green-light)' : m.bescheid.status === 'nicht ok' ? 'var(--red-light)' : 'var(--amber-light)';
-      var bColor = m.bescheid.status === 'ok' ? 'var(--green)' : m.bescheid.status === 'nicht ok' ? 'var(--red)' : 'var(--amber)';
-      html += '<div class="panel-section" style="background:' + bBg + '">';
-      html += '<div class="panel-section-title">Bescheid-Status</div>';
-      html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">';
-      html += '<span style="color:' + bColor + '">' + bIcon + '</span>';
-      html += '<span style="font-weight:600;font-size:14px;color:' + bColor + '">' + m.bescheid.label + '</span></div>';
-      html += '<div style="font-size:12px;color:var(--muted-fg)">Datum: ' + m.bescheid.date + '</div>';
-      if (m.bescheid.status === 'nicht ok') {
-        html += '<button class="btn btn-primary" style="width:100%;justify-content:center;background:var(--red);color:white;font-size:13px;padding:8px;margin-top:10px">Einspruch vorbereiten</button>';
-      }
-      html += '</div>';
+      var bBg = m.bescheid.status === 'ok' ? 'var(--green-light)' : 'var(--amber-light)';
+      var bColor = m.bescheid.status === 'ok' ? 'var(--green)' : 'var(--amber)';
+      html += '<div class="panel-section" style="background:' + bBg + '"><div class="panel-section-title">Bescheid-Status</div>';
+      html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="color:' + bColor + '">' + bIcon + '</span><span style="font-weight:600;font-size:14px;color:' + bColor + '">' + m.bescheid.label + '</span></div>';
+      html += '<div style="font-size:12px;color:var(--muted-fg)">Datum: ' + m.bescheid.date + '</div></div>';
     }
-
-    // Aktion
     if (m.aktion) {
-      html += '<div class="panel-section" style="background:' + m.aktion.bg + '">';
-      html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">';
-      html += '<span style="color:' + m.aktion.color + '">' + svgSend + '</span>';
-      html += '<span style="font-weight:600;font-size:13px;color:' + m.aktion.color + '">Nachste Aktion</span></div>';
+      html += '<div class="panel-section" style="background:' + m.aktion.bg + '"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="color:' + m.aktion.color + '">' + svgSend + '</span><span style="font-weight:600;font-size:13px;color:' + m.aktion.color + '">Nachste Aktion</span></div>';
       html += '<p style="font-size:13px;color:var(--fg);margin-bottom:12px">' + m.aktion.text + '</p>';
-      html += '<button class="btn btn-primary" style="width:100%;justify-content:center;background:' + m.aktion.btnBg + ';color:white;font-size:14px;padding:10px">' + m.aktion.btn + '</button>';
-      html += '</div>';
+      html += '<button class="btn btn-primary" style="width:100%;justify-content:center;background:' + m.aktion.btnBg + ';color:white;font-size:14px;padding:10px">' + m.aktion.btn + '</button></div>';
     }
-
-    // Dokumente
     if (m.docs.length > 0) {
       html += '<div class="panel-section"><div class="panel-section-title">Dokumente</div><ul class="doc-list">';
       m.docs.forEach(function(d) {
-        var iconStyle = d.muted ? ' style="background:var(--muted);color:var(--muted-fg)"' : '';
-        html += '<li class="doc-item"><div class="doc-icon"' + iconStyle + '>PDF</div>';
-        html += '<div class="doc-info"><div class="doc-name">' + d.name + '</div><div class="doc-meta">' + d.meta + '</div></div>';
-        html += '<div class="doc-action">' + svgDl + '</div></li>';
+        html += '<li class="doc-item"><div class="doc-icon"' + (d.muted ? ' style="background:var(--muted);color:var(--muted-fg)"' : '') + '>PDF</div><div class="doc-info"><div class="doc-name">' + d.name + '</div><div class="doc-meta">' + d.meta + '</div></div><div class="doc-action">' + svgDl + '</div></li>';
       });
       html += '</ul></div>';
     } else {
-      html += '<div class="panel-section"><div class="panel-section-title">Dokumente</div>';
-      html += '<p style="font-size:13px;color:var(--muted-fg)">Noch keine Dokumente vorhanden.</p></div>';
+      html += '<div class="panel-section"><div class="panel-section-title">Dokumente</div><p style="font-size:13px;color:var(--muted-fg)">Noch keine Dokumente vorhanden.</p></div>';
     }
-
-    // Compliance-Log
     html += '<div class="panel-section"><div class="panel-section-title">Compliance-Log</div><ul class="timeline">';
     m.log.forEach(function(l) {
       var icon = l.icon === 'check' ? svgCheck : l.icon === 'send' ? svgSend : svgInfo;
-      html += '<li class="timeline-item"><div class="timeline-dot ' + l.dot + '">' + icon + '</div>';
-      html += '<div class="timeline-content"><div class="timeline-text">' + l.text + '</div>';
-      html += '<div class="timeline-meta">' + l.meta + '</div>';
-      html += '<div class="timeline-meta">' + l.date + '</div></div></li>';
+      html += '<li class="timeline-item"><div class="timeline-dot ' + l.dot + '">' + icon + '</div><div class="timeline-content"><div class="timeline-text">' + l.text + '</div><div class="timeline-meta">' + l.meta + '</div><div class="timeline-meta">' + l.date + '</div></div></li>';
     });
     html += '</ul></div>';
-
-    // Nextcloud
-    html += '<div class="panel-section"><div class="panel-section-title">Archiv</div>';
-    html += '<a href="#" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--muted);border-radius:var(--radius);text-decoration:none;color:var(--fg);font-size:13px;font-weight:500;transition:background 0.15s" onmouseover="this.style.background=\'var(--border)\'" onmouseout="this.style.background=\'var(--muted)\'">';
-    html += svgFolder + '<div><div>Nextcloud-Ordner offnen</div><div style="font-size:11px;color:var(--muted-fg)">/Mandanten/' + m.slug + '/JA-2024/</div></div>' + svgExt + '</a></div>';
-
+    html += '<div class="panel-section"><div class="panel-section-title">Archiv</div><a href="#" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--muted);border-radius:var(--radius);text-decoration:none;color:var(--fg);font-size:13px;font-weight:500">' + svgFolder + '<div><div>Nextcloud-Ordner offnen</div><div style="font-size:11px;color:var(--muted-fg)">/Mandanten/' + m.slug + '/JA-2024/</div></div>' + svgExt + '</a></div>';
     pBody.innerHTML = html;
   }
 
-  function openPanel(name) {
-    renderPanel(name);
+  function renderMandatierungPanel(id) {
+    var m = mandatierungData[id];
+    if (!m) return;
+    pTitle.textContent = m.name;
+    var html = '';
+    // Stammdaten
+    html += '<div class="panel-section"><div class="panel-section-title">Stammdaten</div><ul class="kv-list">';
+    m.stammdaten.forEach(function(kv) { html += '<li class="kv-item"><span class="kv-label">' + kv[0] + '</span><span class="kv-value">' + kv[1] + '</span></li>'; });
+    html += '</ul></div>';
+    // Ehepartner
+    if (m.ehepartner) {
+      html += '<div class="panel-section"><div class="panel-section-title">Ehepartner</div><ul class="kv-list">';
+      html += '<li class="kv-item"><span class="kv-label">Name</span><span class="kv-value">' + m.ehepartner.name + '</span></li>';
+      html += '<li class="kv-item"><span class="kv-label">Steuer-ID</span><span class="kv-value">' + m.ehepartner.steuerId + '</span></li>';
+      html += '<li class="kv-item"><span class="kv-label">Identifikation</span><span class="kv-value" style="color:var(--green)">' + m.ehepartner.identStatus + '</span></li>';
+      html += '</ul></div>';
+    }
+    // Compliance
+    html += '<div class="panel-section"><div class="panel-section-title">Compliance</div><ul class="kv-list">';
+    html += '<li class="kv-item"><span class="kv-label">Ausweis</span><span class="kv-value" style="color:' + (m.compliance.ausweis.indexOf('\u2713') > -1 ? 'var(--green)' : 'var(--amber)') + '">' + m.compliance.ausweis + '</span></li>';
+    html += '<li class="kv-item"><span class="kv-label">GwG-Pr\u00fcfung</span><span class="kv-value" style="color:' + (m.compliance.gwg.indexOf('\u2713') > -1 ? 'var(--green)' : 'var(--amber)') + '">' + m.compliance.gwg + '</span></li>';
+    html += '</ul></div>';
+    // Vertrag
+    html += '<div class="panel-section"><div class="panel-section-title">Vertragsdokumente</div>';
+    if (m.vertrag.docs.length > 0) {
+      html += '<ul class="doc-list">';
+      m.vertrag.docs.forEach(function(d) { html += '<li class="doc-item"><div class="doc-icon">PDF</div><div class="doc-info"><div class="doc-name">' + d + '</div></div><div class="doc-action">' + svgDl + '</div></li>'; });
+      html += '</ul>';
+    }
+    html += '<div style="margin-top:8px;font-size:12px;color:var(--muted-fg)">Signatur: <strong style="color:' + (m.vertrag.signatur.indexOf('Signiert') > -1 ? 'var(--green)' : 'var(--amber)') + '">' + m.vertrag.signatur + '</strong></div></div>';
+    // DATEV
+    html += '<div class="panel-section"><div class="panel-section-title">DATEV-Sync</div><ul class="kv-list">';
+    html += '<li class="kv-item"><span class="kv-label">Status</span><span class="kv-value">' + m.datev.status + '</span></li>';
+    html += '<li class="kv-item"><span class="kv-label">DMS-Ablage</span><span class="kv-value">' + m.datev.dms + '</span></li>';
+    html += '<li class="kv-item"><span class="kv-label">Vollmachtsdatenbank</span><span class="kv-value">' + m.datev.vollmacht + '</span></li>';
+    html += '</ul></div>';
+    // Aktion
+    if (m.aktion) {
+      html += '<div class="panel-section" style="background:' + m.aktion.bg + '"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="color:' + m.aktion.color + '">' + svgSend + '</span><span style="font-weight:600;font-size:13px;color:' + m.aktion.color + '">N\u00e4chste Aktion</span></div>';
+      html += '<p style="font-size:13px;color:var(--fg);margin-bottom:12px">' + m.aktion.text + '</p>';
+      html += '<button class="btn btn-primary" style="width:100%;justify-content:center;background:' + m.aktion.color + ';color:white;font-size:14px;padding:10px">' + m.aktion.btn + '</button></div>';
+    }
+    // Log
+    html += '<div class="panel-section"><div class="panel-section-title">Compliance-Log</div><ul class="timeline">';
+    m.log.forEach(function(l) {
+      var icon = l.icon === 'check' ? svgCheck : l.icon === 'send' ? svgSend : svgInfo;
+      html += '<li class="timeline-item"><div class="timeline-dot ' + l.dot + '">' + icon + '</div><div class="timeline-content"><div class="timeline-text">' + l.text + '</div><div class="timeline-meta">' + l.date + '</div></div></li>';
+    });
+    html += '</ul></div>';
+    pBody.innerHTML = html;
+  }
+
+  function openPanel(name, type, id) {
+    if (type === 'mandatierung') {
+      renderMandatierungPanel(id);
+    } else {
+      renderJAPanel(name);
+    }
     panel.classList.add('open');
     overlay.classList.add('open');
   }
@@ -2387,46 +3901,64 @@
     overlay.classList.remove('open');
   }
 
-  // Click on mandant name opens panel with that mandant's data
+  // Click handler for all mandant-name elements
   document.querySelectorAll('.mandant-name').forEach(function(el) {
     el.addEventListener('click', function(e) {
       e.stopPropagation();
-      openPanel(el.textContent.trim());
+      var panelType = el.getAttribute('data-panel');
+      var panelId = el.getAttribute('data-id');
+      if (panelType === 'mandatierung') {
+        openPanel(null, 'mandatierung', panelId);
+      } else {
+        openPanel(el.textContent.trim());
+      }
     });
   });
 
   overlay.addEventListener('click', closePanel);
   closeBtn.addEventListener('click', closePanel);
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closePanel();
-  });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closePanel(); });
 
-  // ── View Switching (Dashboard ↔ JA-Versand) ──
-  var viewDashboard = document.getElementById('view-dashboard');
-  var viewJA = document.getElementById('view-ja-versand');
-  var sidebarItems = document.querySelectorAll('.sidebar-nav-item');
+  // ── View Switching ──
+  var allViews = ['dashboard', 'neue-mandate', 'onboarding', 'ja-versand', 'est-versand', 'zeitbuchungen', 'mandantenstamm'];
+  var viewLabels = {
+    'dashboard': 'Mein Dashboard',
+    'neue-mandate': 'Neue Mandate',
+    'onboarding': 'Onboarding-Status',
+    'ja-versand': 'JA-Prozess',
+    'est-versand': 'ESt-Prozess',
+    'zeitbuchungen': 'Zeitbuchungen',
+    'mandantenstamm': 'Mandantenstamm'
+  };
+  var sidebarItems = document.querySelectorAll('.sidebar-nav-item[data-view]');
   var breadcrumbLabel = document.querySelector('.topbar-breadcrumb span');
 
-  function switchView(viewName) {
+  switchView = function(viewName) {
     closePanel();
+    // Hide all views
+    allViews.forEach(function(v) {
+      var el = document.getElementById('view-' + v);
+      if (el) el.style.display = 'none';
+    });
+    // Show target view
+    var target = document.getElementById('view-' + viewName);
+    if (target) target.style.display = '';
+    // Update sidebar active state
     sidebarItems.forEach(function(item) { item.classList.remove('active'); });
-
-    if (viewName === 'dashboard') {
-      viewDashboard.style.display = '';
-      viewJA.style.display = 'none';
-      breadcrumbLabel.textContent = 'Mein Dashboard';
-      sidebarItems[0].classList.add('active');
-    } else {
-      viewDashboard.style.display = 'none';
-      viewJA.style.display = '';
-      breadcrumbLabel.textContent = 'JA-Versand';
-      sidebarItems[1].classList.add('active');
-    }
-  }
+    sidebarItems.forEach(function(item) {
+      if (item.getAttribute('data-view') === viewName) item.classList.add('active');
+    });
+    // Update breadcrumb
+    if (breadcrumbLabel) breadcrumbLabel.textContent = viewLabels[viewName] || viewName;
+  };
 
   // Sidebar click handlers
-  sidebarItems[0].addEventListener('click', function() { switchView('dashboard'); });
-  sidebarItems[1].addEventListener('click', function() { switchView('ja-versand'); });
+  sidebarItems.forEach(function(item) {
+    item.addEventListener('click', function() {
+      var view = item.getAttribute('data-view');
+      if (view) switchView(view);
+    });
+  });
 
   // Dashboard year selector
   document.querySelectorAll('#dash-year-selector .year-option').forEach(function(btn) {
