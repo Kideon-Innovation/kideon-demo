@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMPTax Cockpit – V2 Mockup</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: oklch(1 0 0);
+    --fg: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-fg: oklch(0.145 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-fg: oklch(0.556 0 0);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-fg: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-fg: oklch(0.205 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-fg: oklch(0.205 0 0);
+    --ring: oklch(0.708 0 0);
+    --radius: 0.625rem;
+    --sidebar-width: 16rem;
+    --sidebar-bg: oklch(0.985 0 0);
+    --green: oklch(0.627 0.194 149.214);
+    --green-light: oklch(0.962 0.044 156.743);
+    --green-bg: oklch(0.925 0.084 155.995);
+    --amber: oklch(0.666 0.179 58.318);
+    --amber-light: oklch(0.977 0.032 82.85);
+    --amber-bg: oklch(0.945 0.064 85.116);
+    --red: oklch(0.577 0.245 27.325);
+    --red-light: oklch(0.971 0.031 21.153);
+    --red-bg: oklch(0.936 0.062 18.334);
+    --blue: oklch(0.546 0.245 262.881);
+    --blue-light: oklch(0.962 0.023 255.585);
+    --blue-bg: oklch(0.918 0.057 258.009);
+    --purple: oklch(0.541 0.281 293.009);
+    --purple-light: oklch(0.964 0.024 286.375);
+    --purple-bg: oklch(0.925 0.053 293.57);
+    --indigo: oklch(0.511 0.262 276.966);
+    --indigo-light: oklch(0.962 0.021 272.314);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .layout { display: flex; height: 100vh; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    padding: 20px 16px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sidebar-logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .sidebar-logo-text {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--fg);
+    line-height: 1.2;
+  }
+
+  .sidebar-logo-sub {
+    font-size: 12px;
+    color: var(--muted-fg);
+    font-weight: 400;
+  }
+
+  .sidebar-section { padding: 12px 8px; }
+
+  .sidebar-section-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted-fg);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 12px;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-nav { list-style: none; }
+
+  .sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: calc(var(--radius) - 2px);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted-fg);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .sidebar-nav-item:hover {
+    background: var(--accent);
+    color: var(--fg);
+  }
+
+  .sidebar-nav-item.active {
+    background: var(--accent);
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .sidebar-nav-item svg {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  .sidebar-nav-item.active svg { opacity: 1; }
+
+  .sidebar-nav-badge {
+    margin-left: auto;
+    background: var(--fg);
+    color: var(--primary-fg);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 10px;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  .sidebar-nav-badge.amber {
+    background: var(--amber-bg);
+    color: var(--amber);
+  }
+
+  .sidebar-nav-badge.red {
+    background: var(--red-bg);
+    color: var(--red);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 12px 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: calc(var(--radius) - 2px);
+  }
+
+  .sidebar-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .sidebar-user-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .sidebar-user-role {
+    font-size: 12px;
+    color: var(--muted-fg);
+  }
+
+  /* ── Main ── */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    min-height: 56px;
+  }
+
+  .topbar-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted-fg);
+  }
+
+  .topbar-breadcrumb span {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .topbar-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--muted-fg);
+    transition: all 0.15s;
+  }
+
+  .topbar-btn:hover {
+    background: var(--muted);
+    color: var(--fg);
+  }
+
+  .topbar-btn svg { width: 16px; height: 16px; }
+
+  .topbar-btn.has-dot {
+    position: relative;
+  }
+  .topbar-btn.has-dot::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--bg);
+  }
+
+  .search-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--input);
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--bg);
+    font-size: 13px;
+    color: var(--muted-fg);
+    max-width: 220px;
+  }
+
+  .search-input svg { width: 14px; height: 14px; opacity: 0.5; }
+
+  .content { padding: 24px; flex: 1; }
+
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: -0.02em;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--muted-fg);
+    margin-top: 4px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-fg);
+  }
+  .btn-primary:hover { background: oklch(0.269 0 0); }
+
+  .btn-outline {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: var(--muted); }
+
+  .btn svg { width: 16px; height: 16px; }
+
+  /* ── Pipeline Cards ── */
+  .pipeline-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .pipeline-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .pipeline-card:hover {
+    border-color: oklch(0.871 0 0);
+    box-shadow: 0 1px 3px oklch(0 0 0 / 0.06);
+  }
+
+  .pipeline-card.active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+
+  .pipeline-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .pipeline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .pipeline-card-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted-fg);
+  }
+
+  .pipeline-card-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .pipeline-card-sub {
+    font-size: 12px;
+    color: var(--muted-fg);
+    margin-top: 4px;
+  }
+
+  .pipeline-progress {
+    height: 3px;
+    background: var(--muted);
+    border-radius: 2px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  .pipeline-progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  /* ── Table Card ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .card-description {
+    font-size: 13px;
+    color: var(--muted-fg);
+    margin-top: 2px;
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    background: var(--muted);
+  }
+
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted-fg);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+  }
+
+  .tab.active {
+    color: var(--fg);
+    border-bottom-color: var(--fg);
+    background: var(--bg);
+  }
+
+  .tab:hover:not(.active) { color: var(--fg); }
+
+  .tab .tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 6px;
+    background: var(--border);
+    color: var(--muted-fg);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    height: 18px;
+  }
+
+  .tab.active .tab-count {
+    background: var(--fg);
+    color: var(--primary-fg);
+  }
+
+  /* ── Filter Bar ── */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--input);
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--bg);
+    font-size: 13px;
+    color: var(--muted-fg);
+    flex: 1;
+    max-width: 280px;
+  }
+
+  .filter-input svg { width: 14px; height: 14px; opacity: 0.5; }
+
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover { background: var(--muted); }
+  .filter-btn svg { width: 14px; height: 14px; opacity: 0.5; }
+
+  .filter-btn.active-filter {
+    background: var(--blue-light);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .filter-btn.active-filter svg { opacity: 1; }
+
+  .filter-spacer { flex: 1; }
+
+  .filter-info {
+    font-size: 12px;
+    color: var(--muted-fg);
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted-fg);
+    border-bottom: 1px solid var(--border);
+    background: var(--muted);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  thead th.sortable {
+    cursor: pointer;
+  }
+  thead th.sortable:hover {
+    color: var(--fg);
+  }
+
+  tbody td {
+    padding: 10px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--muted); }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-purple { background: var(--purple-light); color: var(--purple); }
+  .badge-muted { background: var(--muted); color: var(--muted-fg); }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* ── Mandant Cell ── */
+  .mandant-name {
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .mandant-name:hover {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .mandant-sub { color: var(--muted-fg); font-size: 12px; }
+
+  /* ── Zustaendig Cell ── */
+  .zustaendig {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .zustaendig-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .zustaendig-name {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ── Step Tracker ── */
+  .steps {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .step {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .step.done {
+    background: var(--green-bg);
+    color: var(--green);
+  }
+
+  .step.done svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .step.active {
+    background: var(--blue-bg);
+    color: var(--blue);
+    box-shadow: 0 0 0 2px var(--blue-light);
+  }
+
+  .step.pending {
+    background: var(--muted);
+    color: oklch(0.705 0 0);
+  }
+
+  .step.skipped {
+    background: var(--muted);
+    color: oklch(0.871 0 0);
+  }
+
+  .step-line {
+    width: 8px;
+    height: 2px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  .step-line.done { background: var(--green); opacity: 0.4; }
+
+  /* Color-coded progress: rot → orange → grün */
+  .steps-label {
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted-fg);
+    height: 16px;
+    line-height: 16px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  tbody tr:hover .steps-label {
+    opacity: 1;
+  }
+  .steps-label.red { color: var(--red); }
+  .steps-label.amber { color: var(--amber); }
+  .steps-label.green { color: var(--green); }
+
+  .step-progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .step-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--muted);
+    border-radius: 2px;
+    overflow: hidden;
+    min-width: 40px;
+  }
+  .step-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  /* Step tooltip */
+  .step[data-tooltip] { cursor: pointer; }
+  .step[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--fg);
+    color: var(--primary-fg);
+    padding: 4px 8px;
+    border-radius: calc(var(--radius) - 4px);
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  /* ── Action Buttons ── */
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    color: var(--muted-fg);
+    transition: all 0.15s;
+  }
+
+  .action-btn:hover {
+    background: var(--muted);
+    color: var(--fg);
+  }
+
+  .action-btn.primary-action {
+    background: var(--blue-light);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  .action-btn.primary-action:hover {
+    background: var(--blue);
+    color: white;
+  }
+
+  .action-btn svg { width: 14px; height: 14px; }
+
+  .actions-cell {
+    display: flex;
+    gap: 4px;
+  }
+
+  /* ── Checkbox ── */
+  .checkbox {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: calc(var(--radius) - 4px);
+    appearance: none;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .checkbox:checked {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 4.5px;
+    top: 1.5px;
+    width: 5px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+
+  /* ── Right Side Panel (Slide-over) ── */
+  .main-with-panel {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .main-scroll {
+    overflow-y: auto;
+    padding: 24px;
+    flex: 1;
+  }
+
+  .side-panel-overlay {
+    position: fixed;
+    inset: 0;
+    background: oklch(0 0 0 / 0.2);
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .side-panel-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .side-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 100vh;
+    border-left: 1px solid var(--border);
+    background: var(--sidebar-bg);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    z-index: 30;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    box-shadow: -4px 0 24px oklch(0 0 0 / 0.08);
+  }
+
+  .side-panel.open {
+    transform: translateX(0);
+  }
+
+  .panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--sidebar-bg);
+    z-index: 5;
+  }
+
+  .panel-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .panel-section {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-fg);
+    margin-bottom: 10px;
+  }
+
+  /* ── Timeline ── */
+  .timeline { list-style: none; }
+
+  .timeline-item {
+    display: flex;
+    gap: 12px;
+    padding-bottom: 16px;
+    position: relative;
+  }
+
+  .timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 24px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .timeline-dot svg { width: 12px; height: 12px; }
+
+  .timeline-dot.green { background: var(--green-light); color: var(--green); }
+  .timeline-dot.blue { background: var(--blue-light); color: var(--blue); }
+  .timeline-dot.amber { background: var(--amber-light); color: var(--amber); }
+  .timeline-dot.muted { background: var(--muted); color: var(--muted-fg); }
+
+  .timeline-content { flex: 1; min-width: 0; }
+
+  .timeline-text {
+    font-size: 13px;
+    color: var(--fg);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .timeline-meta {
+    font-size: 12px;
+    color: var(--muted-fg);
+    margin-top: 2px;
+  }
+
+  /* ── Document List ── */
+  .doc-list { list-style: none; }
+
+  .doc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .doc-item:last-child { border-bottom: none; }
+
+  .doc-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--red-light);
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .doc-info { flex: 1; min-width: 0; }
+
+  .doc-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .doc-meta {
+    font-size: 12px;
+    color: var(--muted-fg);
+  }
+
+  .doc-action {
+    color: var(--muted-fg);
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .doc-action:hover { color: var(--fg); }
+  .doc-action svg { width: 16px; height: 16px; }
+
+  /* ── Key-Value Info ── */
+  .kv-list { list-style: none; }
+
+  .kv-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+
+  .kv-label { color: var(--muted-fg); font-weight: 500; }
+  .kv-value { color: var(--fg); font-weight: 500; text-align: right; }
+
+  /* ── Year Selector ── */
+  .year-selector {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--muted);
+    border-radius: var(--radius);
+    padding: 3px;
+  }
+
+  .year-option {
+    padding: 5px 14px;
+    border-radius: calc(var(--radius) - 2px);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted-fg);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    background: none;
+  }
+
+  .year-option.active {
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.06);
+  }
+
+  .year-option:hover:not(.active) { color: var(--fg); }
+
+  /* ── Dashboard ── */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .dash-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .dash-card-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted-fg);
+    margin-bottom: 4px;
+  }
+  .dash-card-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .dash-card-sub {
+    font-size: 12px;
+    color: var(--muted-fg);
+    margin-top: 4px;
+  }
+  .dash-section {
+    margin-bottom: 24px;
+  }
+  .dash-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 12px;
+  }
+  .yousign-list { list-style: none; }
+  .yousign-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    margin-bottom: 6px;
+    background: var(--card);
+  }
+  .yousign-item:last-child { margin-bottom: 0; }
+  .yousign-name { font-size: 13px; font-weight: 500; flex: 1; }
+  .yousign-status { font-size: 12px; font-weight: 500; }
+  .compliance-bar-track {
+    height: 8px;
+    background: var(--muted);
+    border-radius: 4px;
+    overflow: hidden;
+    flex: 1;
+  }
+  .compliance-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+  .dash-mandant-list { list-style: none; }
+  .dash-mandant-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .dash-mandant-item:last-child { border-bottom: none; }
+  .dash-progress-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dash-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1400px) {
+    .pipeline-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .pipeline-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">P</div>
+        <div>
+          <div class="sidebar-logo-text">pmptax Cockpit</div>
+          <div class="sidebar-logo-sub">pmp Steuerberatung</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Workflow</div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          Mein Dashboard
+        </li>
+        <li class="sidebar-nav-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+          JA-Versand
+          <span class="sidebar-nav-badge amber">12</span>
+        </li>
+        <li class="sidebar-nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          Compliance
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Verwaltung</div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Mandanten
+          <span class="sidebar-nav-badge">205</span>
+        </li>
+        <li class="sidebar-nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Mitarbeiter
+        </li>
+        <li class="sidebar-nav-item">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          Einstellungen
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">DP</div>
+        <div style="flex:1;min-width:0">
+          <div class="sidebar-user-name">Denis Poscherstnikov</div>
+          <div class="sidebar-user-role">Partner</div>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted-fg);opacity:0.5"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-breadcrumb">
+        pmptax Cockpit
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        <span>JA-Versand</span>
+      </div>
+      <div class="topbar-right">
+        <div class="search-input">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Mandant suchen... <span style="margin-left:auto;font-size:11px;color:var(--muted-fg);border:1px solid var(--border);padding:1px 5px;border-radius:calc(var(--radius) - 4px)">&#8984;K</span>
+        </div>
+        <div class="topbar-btn has-dot" title="3 ungelesene Benachrichtigungen">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </div>
+        <div class="topbar-btn" title="Hilfe">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area with Side Panel -->
+    <div class="main-with-panel">
+
+      <!-- ══ DASHBOARD VIEW ══ -->
+      <div class="main-scroll" id="view-dashboard" style="display:none">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Mein Dashboard</div>
+            <div class="page-subtitle">Hallo Denis — Veranlagungsjahr 2024 · 62 Mandanten · Stand: 28. Februar 2026</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="year-selector" id="dash-year-selector">
+              <button class="year-option">2023</button>
+              <button class="year-option active">2024</button>
+              <button class="year-option">2025</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="dashboard-grid">
+          <div class="dash-card">
+            <div class="dash-card-label">Meine Mandanten</div>
+            <div class="dash-card-value">62</div>
+            <div class="dash-card-sub">von 205 gesamt</div>
+          </div>
+          <div class="dash-card" style="border-left:3px solid var(--green)">
+            <div class="dash-card-label">Abgeschlossen</div>
+            <div class="dash-card-value" style="color:var(--green)">28</div>
+            <div class="dash-card-sub">45 % fertig</div>
+          </div>
+          <div class="dash-card" style="border-left:3px solid var(--amber)">
+            <div class="dash-card-label">In Bearbeitung</div>
+            <div class="dash-card-value" style="color:var(--amber)">27</div>
+            <div class="dash-card-sub">Phase 1 — in eigener Hand</div>
+          </div>
+          <div class="dash-card" style="border-left:3px solid var(--blue)">
+            <div class="dash-card-label">Beim Finanzamt</div>
+            <div class="dash-card-value" style="color:var(--blue)">7</div>
+            <div class="dash-card-sub">Phase 2 — warte auf Bescheid</div>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <!-- Left Column -->
+          <div>
+            <!-- Yousign Status -->
+            <div class="dash-section">
+              <div class="dash-section-title">Yousign — Ausstehende Signaturen</div>
+              <ul class="yousign-list">
+                <li class="yousign-item">
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0"></div>
+                  <div class="yousign-name">Autohaus Fischer KG</div>
+                  <span class="badge badge-amber" style="font-size:11px"><span class="badge-dot"></span>1. Signatur ausstehend</span>
+                  <span class="yousign-status" style="color:var(--muted-fg)">seit 3 Tagen</span>
+                </li>
+                <li class="yousign-item">
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0"></div>
+                  <div class="yousign-name">Schneider & Partner GmbH</div>
+                  <span class="badge badge-purple" style="font-size:11px"><span class="badge-dot"></span>Versandbereit</span>
+                  <span class="yousign-status" style="color:var(--muted-fg)">noch nicht versendet</span>
+                </li>
+                <li class="yousign-item" style="background:var(--red-light)">
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0"></div>
+                  <div class="yousign-name">Müller Immobilien GmbH</div>
+                  <span class="badge badge-red" style="font-size:11px"><span class="badge-dot"></span>Abgelehnt</span>
+                  <span class="yousign-status" style="color:var(--red)">Klärung nötig</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Bescheid-Übersicht -->
+            <div class="dash-section">
+              <div class="dash-section-title">Bescheide</div>
+              <div class="card" style="overflow:hidden">
+                <table style="width:100%">
+                  <thead>
+                    <tr>
+                      <th>Mandant</th>
+                      <th>Steuerart</th>
+                      <th>Bescheid</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="font-weight:500">Bäckerei Krause OHG</td>
+                      <td>KSt</td>
+                      <td style="font-size:12px;color:var(--muted-fg)">10.02.2026</td>
+                      <td><span class="badge badge-green" style="font-size:11px"><span class="badge-dot"></span>Geprüft ok</span></td>
+                    </tr>
+                    <tr>
+                      <td style="font-weight:500">Bäckerei Krause OHG</td>
+                      <td>GewSt</td>
+                      <td style="font-size:12px;color:var(--muted-fg)">10.02.2026</td>
+                      <td><span class="badge badge-green" style="font-size:11px"><span class="badge-dot"></span>Geprüft ok</span></td>
+                    </tr>
+                    <tr style="background:var(--amber-light)">
+                      <td style="font-weight:500">Architekturbüro Stein GmbH</td>
+                      <td>ESt</td>
+                      <td style="font-size:12px;color:var(--muted-fg)">28.02.2026</td>
+                      <td><span class="badge badge-amber" style="font-size:11px"><span class="badge-dot"></span>Prüfung ausstehend</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <!-- Compliance-Fortschritt pro VZ -->
+            <div class="dash-section">
+              <div class="dash-section-title">Compliance-Fortschritt</div>
+              <div class="card" style="padding:16px">
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                      <span style="font-size:13px;font-weight:500">VZ 2024</span>
+                      <span style="font-size:13px;font-weight:600;color:var(--amber)">45 %</span>
+                    </div>
+                    <div class="compliance-bar-track">
+                      <div class="compliance-bar-fill" style="width:45%;background:var(--amber)"></div>
+                    </div>
+                    <div style="font-size:11px;color:var(--muted-fg);margin-top:2px">28 von 62 abgeschlossen</div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                      <span style="font-size:13px;font-weight:500">VZ 2023</span>
+                      <span style="font-size:13px;font-weight:600;color:var(--green)">92 %</span>
+                    </div>
+                    <div class="compliance-bar-track">
+                      <div class="compliance-bar-fill" style="width:92%;background:var(--green)"></div>
+                    </div>
+                    <div style="font-size:11px;color:var(--muted-fg);margin-top:2px">57 von 62 abgeschlossen</div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+                      <span style="font-size:13px;font-weight:500">VZ 2022</span>
+                      <span style="font-size:13px;font-weight:600;color:var(--green)">100 %</span>
+                    </div>
+                    <div class="compliance-bar-track">
+                      <div class="compliance-bar-fill" style="width:100%;background:var(--green)"></div>
+                    </div>
+                    <div style="font-size:11px;color:var(--muted-fg);margin-top:2px">62 von 62 abgeschlossen</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Meine Mandanten — Engstellen -->
+            <div class="dash-section">
+              <div class="dash-section-title">Engstellen — Handlungsbedarf</div>
+              <div class="card" style="overflow:hidden">
+                <ul class="dash-mandant-list">
+                  <li class="dash-mandant-item" style="background:var(--red-light)">
+                    <div class="dash-progress-dot" style="background:var(--red)"></div>
+                    <div style="flex:1">
+                      <div style="font-weight:500">Müller Immobilien GmbH</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">Yousign abgelehnt · Klärung nötig</div>
+                    </div>
+                    <span class="badge badge-red" style="font-size:11px">Abgelehnt</span>
+                  </li>
+                  <li class="dash-mandant-item" style="background:var(--amber-light)">
+                    <div class="dash-progress-dot" style="background:var(--red)"></div>
+                    <div style="flex:1">
+                      <div style="font-weight:500">IT Solutions Braun GmbH</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">Unterlagen überfällig seit 5 Tagen</div>
+                    </div>
+                    <span class="badge badge-red" style="font-size:11px">Überfällig</span>
+                  </li>
+                  <li class="dash-mandant-item">
+                    <div class="dash-progress-dot" style="background:var(--amber)"></div>
+                    <div style="flex:1">
+                      <div style="font-weight:500">Schneider & Partner GmbH</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">Versandbereit · Warte auf Versand</div>
+                    </div>
+                    <span class="badge badge-purple" style="font-size:11px">Versandbereit</span>
+                  </li>
+                  <li class="dash-mandant-item">
+                    <div class="dash-progress-dot" style="background:var(--amber)"></div>
+                    <div style="flex:1">
+                      <div style="font-weight:500">Architekturbüro Stein GmbH</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">Bescheid eingegangen · Prüfung ausstehend</div>
+                    </div>
+                    <span class="badge badge-amber" style="font-size:11px">Bescheid prüfen</span>
+                  </li>
+                  <li class="dash-mandant-item">
+                    <div class="dash-progress-dot" style="background:var(--blue)"></div>
+                    <div style="flex:1">
+                      <div style="font-weight:500">Autohaus Fischer KG</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">1. Yousign-Signatur ausstehend seit 3 Tagen</div>
+                    </div>
+                    <span class="badge badge-blue" style="font-size:11px">Warte auf Signatur</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ JA-VERSAND VIEW ══ -->
+      <div class="main-scroll" id="view-ja-versand">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Jahresabschluss-Versand</div>
+            <div class="page-subtitle">Veranlagungsjahr 2024 &middot; 205 Mandanten &middot; Stand: 28. Februar 2026</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="year-selector">
+              <button class="year-option">2023</button>
+              <button class="year-option active">2024</button>
+              <button class="year-option">2025</button>
+            </div>
+            <button class="btn btn-outline">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Export
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Pipeline Overview ── -->
+        <div class="pipeline-grid">
+          <!-- 1. Unterlagen anfordern -->
+          <div class="pipeline-card" data-filter="ja-anfang">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--amber)"></div>
+              <span class="pipeline-card-label">Schritt 1</span>
+            </div>
+            <div class="pipeline-card-value">18</div>
+            <div class="pipeline-card-sub">Unterlagen anfordern</div>
+            <div class="pipeline-progress">
+              <div class="pipeline-progress-fill" style="width:17%;background:var(--amber)"></div>
+            </div>
+          </div>
+
+          <!-- 2. In Bearbeitung -->
+          <div class="pipeline-card" data-filter="ja-anfang">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--blue)"></div>
+              <span class="pipeline-card-label">Schritt 2</span>
+            </div>
+            <div class="pipeline-card-value">23</div>
+            <div class="pipeline-card-sub">JA in Bearbeitung</div>
+            <div class="pipeline-progress">
+              <div class="pipeline-progress-fill" style="width:22%;background:var(--blue)"></div>
+            </div>
+          </div>
+
+          <!-- 3. Versandbereit -->
+          <div class="pipeline-card active" data-filter="versand">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--purple)"></div>
+              <span class="pipeline-card-label">Schritt 3</span>
+            </div>
+            <div class="pipeline-card-value">12</div>
+            <div class="pipeline-card-sub">Versandbereit</div>
+            <div class="pipeline-progress">
+              <div class="pipeline-progress-fill" style="width:12%;background:var(--purple)"></div>
+            </div>
+          </div>
+
+          <!-- 4. Warte auf Zustimmung -->
+          <div class="pipeline-card" data-filter="rueckkanal">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--indigo)"></div>
+              <span class="pipeline-card-label">Schritt 4</span>
+            </div>
+            <div class="pipeline-card-value">8</div>
+            <div class="pipeline-card-sub">Warte auf Zustimmung</div>
+            <div class="pipeline-progress">
+              <div class="pipeline-progress-fill" style="width:8%;background:var(--indigo)"></div>
+            </div>
+          </div>
+
+          <!-- 5. Abgeschlossen -->
+          <div class="pipeline-card" data-filter="bescheide">
+            <div class="pipeline-card-top">
+              <div class="pipeline-dot" style="background:var(--green)"></div>
+              <span class="pipeline-card-label">Ergebnis</span>
+            </div>
+            <div class="pipeline-card-value" style="color:var(--green)">43</div>
+            <div class="pipeline-card-sub">Abgeschlossen</div>
+            <div class="pipeline-progress">
+              <div class="pipeline-progress-fill" style="width:41%;background:var(--green)"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Mandanten Table ── -->
+        <div class="card">
+          <!-- Tabs for process phases -->
+          <div class="tabs" id="phase-tabs">
+            <div class="tab active" data-filter="alle">Alle <span class="tab-count">205</span></div>
+            <div class="tab" data-filter="ja-anfang">JA-Anfang <span class="tab-count">18</span></div>
+            <div class="tab" data-filter="versand">Versand <span class="tab-count">12</span></div>
+            <div class="tab" data-filter="rueckkanal">Ruckkanal <span class="tab-count">8</span></div>
+            <div class="tab" data-filter="bescheide">Bescheide <span class="tab-count">5</span></div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="filter-bar">
+            <div class="filter-input">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Mandant, Zustandig oder Status...
+            </div>
+            <div class="filter-btn active-filter">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Meine Mandanten
+            </div>
+            <div class="filter-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+              Filter
+            </div>
+            <div class="filter-spacer"></div>
+            <div class="filter-info">205 Mandanten &middot; 12 versandbereit</div>
+          </div>
+
+          <!-- Table -->
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:32px"></th>
+                  <th class="sortable">Mandant</th>
+                  <th class="sortable">Zustandig</th>
+                  <th>Fortschritt</th>
+                  <th class="sortable">Status</th>
+                  <th class="sortable">Letzte Aktivitat</th>
+                  <th style="width:100px">Aktionen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Row 1: Versandbereit - highlight row -->
+                <tr data-phase="versand" style="background:var(--amber-light)">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name">Schneider & Partner GmbH</div>
+                    <div class="mandant-sub">Holding &middot; M-1042</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div>
+                      <span class="zustaendig-name">L. Hoffmann</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Unterlagen erhalten">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="JA erstellt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Dokumente generiert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Versandbereit">5</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Zustimmung">6</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Bescheid">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-purple"><span class="badge-dot"></span>Versandbereit</span><div class="steps-label">4 von 7 · Dokumente generiert</div></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 2 Std.</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Jetzt versenden">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                      </div>
+                      <div class="action-btn" title="Dokumente ansehen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      </div>
+                      <div class="action-btn" title="Details">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Warte auf Zustimmung -->
+                <tr data-phase="rueckkanal">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name">Autohaus Fischer KG</div>
+                    <div class="mandant-sub">OpCo &middot; M-1017</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TW</div>
+                      <span class="zustaendig-name">T. Weber</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Unterlagen erhalten">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="JA erstellt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Dokumente generiert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Versendet">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Warte auf Zustimmung">6</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Bescheid">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-blue"><span class="badge-dot"></span>Warte auf Zustimmung</span><div class="steps-label">5 von 7 · Versendet</div></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 3 Tagen</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Erinnerung senden">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                      </div>
+                      <div class="action-btn" title="Dokumente ansehen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      </div>
+                      <div class="action-btn" title="Details">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Unterlagen angefordert -->
+                <tr data-phase="ja-anfang">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name">IT Solutions Braun GmbH</div>
+                    <div class="mandant-sub">OpCo &middot; M-1078</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#16a34a,#22d3ee)">MK</div>
+                      <span class="zustaendig-name">M. Klein</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Warte auf Unterlagen">2</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="JA erstellen">3</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Dokumente">4</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Versand">5</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Zustimmung">6</div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Bescheid">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-amber"><span class="badge-dot"></span>Warte auf Unterlagen</span><div class="steps-label">1 von 7 · Unterlagen angefordert</div></td>
+                  <td style="font-size:12px;color:var(--red);font-weight:500">uberfällig (5d)</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Erinnerung senden">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                      </div>
+                      <div class="action-btn" title="Mandant kontaktieren">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                      </div>
+                      <div class="action-btn" title="Details">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Zustimmung erhalten -->
+                <tr data-phase="rueckkanal">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name">Dr. Weber Praxis</div>
+                    <div class="mandant-sub">Einzelunternehmen &middot; M-1103</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div>
+                      <span class="zustaendig-name">L. Hoffmann</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Unterlagen erhalten">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="JA erstellt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Dokumente generiert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Versendet">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Zugestimmt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Warte auf Bescheid">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-green"><span class="badge-dot"></span>Zugestimmt</span><div class="steps-label">6 von 7 · Zugestimmt</div></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">vor 1 Tag</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Dokumente ansehen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      </div>
+                      <div class="action-btn" title="Details">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Abgelehnt (red) -->
+                <tr data-phase="rueckkanal" style="background:var(--red-light)">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name">Muller Immobilien GmbH</div>
+                    <div class="mandant-sub">Holding &middot; M-1041</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TW</div>
+                      <span class="zustaendig-name">T. Weber</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Unterlagen erhalten">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="JA erstellt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Dokumente generiert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Versendet">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line"></div>
+                      <div class="step" style="background:var(--red-bg);color:var(--red)" data-tooltip="Abgelehnt!">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                      </div>
+                      <div class="step-line"></div>
+                      <div class="step pending" data-tooltip="Bescheid">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-red"><span class="badge-dot"></span>Abgelehnt</span><div class="steps-label">5 von 7 · Abgelehnt</div></td>
+                  <td style="font-size:12px;color:var(--red);font-weight:500">vor 1 Tag</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Klarung einleiten" style="background:var(--red-light);border-color:var(--red);color:var(--red)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                      </div>
+                      <div class="action-btn" title="Dokumente ansehen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      </div>
+                      <div class="action-btn" title="Details">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 6: Abgeschlossen -->
+                <tr data-phase="bescheide">
+                  <td><input type="checkbox" class="checkbox" checked></td>
+                  <td>
+                    <div class="mandant-name" style="color:var(--muted-fg)">Backerei Krause OHG</div>
+                    <div class="mandant-sub">OpCo &middot; M-1156</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#16a34a,#22d3ee)">MK</div>
+                      <span class="zustaendig-name">M. Klein</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Unterlagen erhalten">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="JA erstellt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Dokumente generiert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Versendet">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Zugestimmt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Abgeschlossen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-green"><span class="badge-dot"></span>Abgeschlossen</span><div class="steps-label">7 von 7 · Abgeschlossen</div></td>
+                  <td style="font-size:12px;color:var(--green)">12. Feb 2026</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn" title="Compliance-Log">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                      </div>
+                      <div class="action-btn" title="Dokumente ansehen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 7: Noch nicht gestartet -->
+                <tr data-phase="ja-anfang">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name">Restaurant Napoli GbR</div>
+                    <div class="mandant-sub">OpCo &middot; M-1134</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">TW</div>
+                      <span class="zustaendig-name">T. Weber</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step active" data-tooltip="Unterlagen anfordern">1</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">2</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">3</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">4</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">5</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">6</div>
+                      <div class="step-line"></div>
+                      <div class="step pending">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-muted"><span class="badge-dot"></span>Noch nicht gestartet</span><div class="steps-label">0 von 7 · Nicht gestartet</div></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">&mdash;</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Prozess starten">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      </div>
+                      <div class="action-btn" title="Details">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 8: Bescheid erhalten -->
+                <tr data-phase="bescheide">
+                  <td><input type="checkbox" class="checkbox"></td>
+                  <td>
+                    <div class="mandant-name">Architekturburo Stein GmbH</div>
+                    <div class="mandant-sub">OpCo &middot; M-1091</div>
+                  </td>
+                  <td>
+                    <div class="zustaendig">
+                      <div class="zustaendig-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">LH</div>
+                      <span class="zustaendig-name">L. Hoffmann</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="steps">
+                      <div class="step done" data-tooltip="Unterlagen angefordert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Unterlagen erhalten">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="JA erstellt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Dokumente generiert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Versendet">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line done"></div>
+                      <div class="step done" data-tooltip="Zugestimmt">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="step-line"></div>
+                      <div class="step active" data-tooltip="Bescheid prufen">7</div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-amber"><span class="badge-dot"></span>Bescheid prüfen</span><div class="steps-label">6 von 7 · Zugestimmt</div></td>
+                  <td style="font-size:12px;color:var(--muted-fg)">Heute</td>
+                  <td>
+                    <div class="actions-cell">
+                      <div class="action-btn primary-action" title="Bescheid als gepruft markieren">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </div>
+                      <div class="action-btn" title="Dokumente ansehen">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      </div>
+                      <div class="action-btn" title="Details">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Overlay + Side Panel ── -->
+      <div class="side-panel-overlay" id="panel-overlay"></div>
+      <aside class="side-panel" id="side-panel">
+        <div class="panel-header">
+          <div class="panel-title" id="p-title"></div>
+          <div class="action-btn" id="panel-close" title="Schliessen" style="cursor:pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </div>
+        </div>
+        <div id="p-body"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  var tabs = document.querySelectorAll('#phase-tabs .tab');
+  var cards = document.querySelectorAll('.pipeline-card[data-filter]');
+  var rows = document.querySelectorAll('tbody tr[data-phase]');
+  var info = document.querySelector('.filter-info');
+  var labels = { 'alle': '205 Mandanten', 'ja-anfang': '18 Mandanten', 'versand': '12 Mandanten', 'rueckkanal': '8 Mandanten', 'bescheide': '5 Mandanten' };
+
+  function applyFilter(filter, clickedCard) {
+    // Update tabs
+    tabs.forEach(function(t) { t.classList.remove('active'); });
+    tabs.forEach(function(t) {
+      if (t.getAttribute('data-filter') === filter) t.classList.add('active');
+    });
+
+    // Update pipeline cards: only highlight the clicked card
+    cards.forEach(function(c) { c.classList.remove('active'); });
+    if (filter !== 'alle' && clickedCard) {
+      clickedCard.classList.add('active');
+    }
+
+    // Filter table rows
+    var visible = 0;
+    rows.forEach(function(row) {
+      if (filter === 'alle' || row.getAttribute('data-phase') === filter) {
+        row.style.display = '';
+        visible++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    if (info) info.textContent = (labels[filter] || visible + ' Mandanten') + ' angezeigt';
+  }
+
+  // Tab clicks
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      applyFilter(tab.getAttribute('data-filter'));
+    });
+  });
+
+  // Pipeline card clicks (toggle: click again to reset to "alle")
+  cards.forEach(function(card) {
+    card.addEventListener('click', function() {
+      var filter = card.getAttribute('data-filter');
+      var isActive = card.classList.contains('active');
+      applyFilter(isActive ? 'alle' : filter, card);
+    });
+  });
+
+  // ── Side Panel (slide-over) ──
+  var panel = document.getElementById('side-panel');
+  var overlay = document.getElementById('panel-overlay');
+  var closeBtn = document.getElementById('panel-close');
+  var pTitle = document.getElementById('p-title');
+  var pBody = document.getElementById('p-body');
+
+  var svgCheck = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  var svgSend = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+  var svgInfo = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
+  var svgDl = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
+  var svgFolder = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>';
+  var svgExt = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;color:var(--muted-fg)"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>';
+
+  var mandanten = {
+    'Schneider & Partner GmbH': {
+      nr: 'M-1042', typ: 'Holding', zustaendig: 'L. Hoffmann', status: 'Versandbereit', badgeClass: 'badge-purple', slug: 'Schneider',
+      steuerarten: [
+        { art: 'KSt', status: 'offen', badge: 'badge-muted' },
+        { art: 'GewSt', status: 'offen', badge: 'badge-muted' },
+        { art: 'USt', status: 'offen', badge: 'badge-muted' }
+      ],
+      bescheid: null,
+      aktion: { bg: 'var(--amber-light)', color: 'var(--amber)', text: 'Alle Dokumente sind generiert und bereit fur den Versand an den Mandanten via E-Mail/Yousign.', btn: 'JA-Paket jetzt versenden', btnBg: 'var(--amber)' },
+      docs: [
+        { name: 'Jahresabschluss_2024_Schneider.pdf', meta: '842 KB &middot; mit Wasserzeichen' },
+        { name: 'Zustimmungserklaerung_2024.pdf', meta: '124 KB &middot; generiert' },
+        { name: 'Vollstaendigkeitserklaerung_2024.pdf', meta: '98 KB &middot; generiert' },
+        { name: 'Gesellschafterbeschluss_2024.pdf', meta: '67 KB &middot; generiert' },
+        { name: 'AGB_PMPTax.pdf', meta: '156 KB &middot; angehangt', muted: true }
+      ],
+      log: [
+        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB &middot; Automatisch', date: '28.02.2026 12:14' },
+        { dot: 'green', icon: 'check', text: 'JA erstellt und freigegeben', meta: 'L. Hoffmann', date: '27.02.2026 16:45' },
+        { dot: 'green', icon: 'check', text: 'Unterlagen erhalten', meta: 'Status manuell gesetzt von L. Hoffmann', date: '15.02.2026 09:22' },
+        { dot: 'blue', icon: 'send', text: 'Unterlagen angefordert per E-Mail', meta: 'An: h.schneider@schneider-partner.de &middot; Automatisch', date: '20.01.2026 10:00' },
+        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
+      ]
+    },
+    'Autohaus Fischer KG': {
+      nr: 'M-1017', typ: 'OpCo', zustaendig: 'T. Weber', status: 'Warte auf Zustimmung', badgeClass: 'badge-blue', slug: 'Fischer',
+      steuerarten: [
+        { art: 'KSt', status: 'offen', badge: 'badge-muted' },
+        { art: 'GewSt', status: 'offen', badge: 'badge-muted' }
+      ],
+      bescheid: null,
+      aktion: { bg: 'var(--blue-light)', color: 'var(--blue)', text: 'JA-Paket wurde am 25.02. versendet. Warte auf Zustimmung des Mandanten via Yousign.', btn: 'Erinnerung senden', btnBg: 'var(--blue)' },
+      docs: [
+        { name: 'Jahresabschluss_2024_Fischer.pdf', meta: '756 KB &middot; versendet (ohne Wasserzeichen)' },
+        { name: 'Zustimmungserklaerung_2024.pdf', meta: '124 KB &middot; zur Signatur' },
+        { name: 'Vollstaendigkeitserklaerung_2024.pdf', meta: '98 KB &middot; zur Signatur' },
+        { name: 'AGB_PMPTax.pdf', meta: '156 KB &middot; angehangt', muted: true }
+      ],
+      log: [
+        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet via Yousign', meta: 'An: fischer@autohaus-fischer.de &middot; Automatisch', date: '25.02.2026 09:15' },
+        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '24.02.2026 14:30' },
+        { dot: 'green', icon: 'check', text: 'JA erstellt und freigegeben', meta: 'T. Weber', date: '23.02.2026 11:00' },
+        { dot: 'green', icon: 'check', text: 'Unterlagen erhalten', meta: 'Status manuell gesetzt von T. Weber', date: '10.02.2026 08:45' },
+        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
+      ]
+    },
+    'IT Solutions Braun GmbH': {
+      nr: 'M-1078', typ: 'OpCo', zustaendig: 'M. Klein', status: 'Warte auf Unterlagen', badgeClass: 'badge-amber', slug: 'Braun',
+      steuerarten: [
+        { art: 'KSt', status: 'offen', badge: 'badge-muted' },
+        { art: 'GewSt', status: 'offen', badge: 'badge-muted' }
+      ],
+      bescheid: null,
+      aktion: { bg: 'var(--red-light)', color: 'var(--red)', text: 'Unterlagen wurden am 20.01. angefordert. Frist uberschritten seit 5 Tagen. Erinnerung empfohlen.', btn: 'Erinnerung senden', btnBg: 'var(--red)' },
+      docs: [],
+      log: [
+        { dot: 'blue', icon: 'send', text: 'Unterlagen angefordert per E-Mail', meta: 'An: info@it-braun.de &middot; Automatisch', date: '20.01.2026 10:00' },
+        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
+      ]
+    },
+    'Dr. Weber Praxis': {
+      nr: 'M-1103', typ: 'Einzelunternehmen', zustaendig: 'L. Hoffmann', status: 'Zugestimmt', badgeClass: 'badge-green', slug: 'Weber',
+      steuerarten: [
+        { art: 'ESt', status: 'offen', badge: 'badge-muted' }
+      ],
+      bescheid: null,
+      aktion: { bg: 'var(--green-light)', color: 'var(--green)', text: 'Mandant hat am 27.02. zugestimmt. Finale Dokumente ohne Wasserzeichen archiviert. Warte auf Steuerbescheid vom FA.', btn: 'Bescheid als erhalten markieren', btnBg: 'var(--green)' },
+      docs: [
+        { name: 'Jahresabschluss_2024_Weber.pdf', meta: '612 KB &middot; final (ohne Wasserzeichen)' },
+        { name: 'Zustimmungserklaerung_2024_signiert.pdf', meta: '198 KB &middot; signiert via Yousign' },
+        { name: 'Vollstaendigkeitserklaerung_2024_signiert.pdf', meta: '145 KB &middot; signiert via Yousign' }
+      ],
+      log: [
+        { dot: 'green', icon: 'check', text: 'Zustimmung erhalten &ndash; signiert', meta: 'Via Yousign &middot; Automatisch archiviert', date: '27.02.2026 14:22' },
+        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet via Yousign', meta: 'An: praxis@dr-weber.de', date: '20.02.2026 10:00' },
+        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '19.02.2026 16:10' },
+        { dot: 'green', icon: 'check', text: 'JA erstellt und freigegeben', meta: 'L. Hoffmann', date: '18.02.2026 09:30' },
+        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
+      ]
+    },
+    'Muller Immobilien GmbH': {
+      nr: 'M-1041', typ: 'Holding', zustaendig: 'T. Weber', status: 'Abgelehnt', badgeClass: 'badge-red', slug: 'Mueller',
+      steuerarten: [
+        { art: 'KSt', status: 'offen', badge: 'badge-muted' },
+        { art: 'GewSt', status: 'offen', badge: 'badge-muted' },
+        { art: 'USt', status: 'offen', badge: 'badge-muted' }
+      ],
+      bescheid: null,
+      aktion: { bg: 'var(--red-light)', color: 'var(--red)', text: 'Mandant hat den Jahresabschluss am 27.02. abgelehnt. Klarung und Korrektur erforderlich.', btn: 'Klarung einleiten', btnBg: 'var(--red)' },
+      docs: [
+        { name: 'Jahresabschluss_2024_Mueller.pdf', meta: '901 KB &middot; abgelehnt' },
+        { name: 'Zustimmungserklaerung_2024.pdf', meta: '124 KB &middot; nicht signiert' }
+      ],
+      log: [
+        { dot: 'red', icon: 'info', text: 'Zustimmung abgelehnt durch Mandant', meta: 'Grund: "Zahlen in Anlage 3 prufen"', date: '27.02.2026 11:05' },
+        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet via Yousign', meta: 'An: mueller@mueller-immo.de', date: '22.02.2026 09:00' },
+        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '21.02.2026 15:40' },
+        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
+      ]
+    },
+    'Backerei Krause OHG': {
+      nr: 'M-1156', typ: 'OpCo', zustaendig: 'M. Klein', status: 'Abgeschlossen', badgeClass: 'badge-green', slug: 'Krause',
+      steuerarten: [
+        { art: 'KSt', status: 'geprüft ok', badge: 'badge-green' },
+        { art: 'GewSt', status: 'geprüft ok', badge: 'badge-green' }
+      ],
+      bescheid: { status: 'ok', label: 'Geprüft – ok', date: '12.02.2026', badge: 'badge-green' },
+      aktion: null,
+      docs: [
+        { name: 'Jahresabschluss_2024_Krause.pdf', meta: '534 KB &middot; final archiviert' },
+        { name: 'Zustimmungserklaerung_2024_signiert.pdf', meta: '178 KB &middot; signiert' },
+        { name: 'Steuerbescheid_2024_KSt.pdf', meta: '234 KB &middot; gepruft ok' },
+        { name: 'Steuerbescheid_2024_GewSt.pdf', meta: '198 KB &middot; gepruft ok' }
+      ],
+      log: [
+        { dot: 'green', icon: 'check', text: 'Bescheide gepruft und an Mandant versendet', meta: 'M. Klein', date: '12.02.2026 10:30' },
+        { dot: 'green', icon: 'check', text: 'Steuerbescheide vom FA erhalten', meta: 'KSt + GewSt 2024', date: '10.02.2026 08:00' },
+        { dot: 'green', icon: 'check', text: 'Zustimmung erhalten &ndash; signiert', meta: 'Via Yousign &middot; Automatisch archiviert', date: '28.01.2026 16:00' },
+        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet', meta: 'An: krause@baeckerei-krause.de', date: '22.01.2026 09:00' },
+        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
+      ]
+    },
+    'Restaurant Napoli GbR': {
+      nr: 'M-1134', typ: 'OpCo', zustaendig: 'T. Weber', status: 'Noch nicht gestartet', badgeClass: 'badge-muted', slug: 'Napoli',
+      steuerarten: [
+        { art: 'GewSt', status: 'offen', badge: 'badge-muted' }
+      ],
+      bescheid: null,
+      aktion: { bg: 'var(--muted)', color: 'var(--fg)', text: 'Der JA-Prozess wurde noch nicht gestartet. Unterlagen mussen beim Mandanten angefordert werden.', btn: 'Prozess starten', btnBg: 'var(--primary)' },
+      docs: [],
+      log: [
+        { dot: 'muted', icon: 'info', text: 'JA-Prozess angelegt fur Veranlagungsjahr 2024', meta: 'Automatisch generiert &middot; Warte auf Start', date: '15.01.2026 08:00' }
+      ]
+    },
+    'Architekturburo Stein GmbH': {
+      nr: 'M-1091', typ: 'OpCo', zustaendig: 'L. Hoffmann', status: 'Bescheid prüfen', badgeClass: 'badge-amber', slug: 'Stein',
+      steuerarten: [
+        { art: 'ESt', status: 'erhalten', badge: 'badge-amber' }
+      ],
+      bescheid: { status: 'erhalten', label: 'Erhalten – Prüfung ausstehend', date: '28.02.2026', badge: 'badge-amber' },
+      aktion: { bg: 'var(--amber-light)', color: 'var(--amber)', text: 'Steuerbescheid vom FA eingetroffen. Bitte prüfen und Ergebnis dokumentieren.', btn: 'Als geprüft markieren', btnBg: 'var(--amber)' },
+      docs: [
+        { name: 'Jahresabschluss_2024_Stein.pdf', meta: '678 KB &middot; final archiviert' },
+        { name: 'Zustimmungserklaerung_2024_signiert.pdf', meta: '156 KB &middot; signiert' },
+        { name: 'Steuerbescheid_2024_ESt.pdf', meta: '312 KB &middot; neu eingetroffen' }
+      ],
+      log: [
+        { dot: 'amber', icon: 'info', text: 'Steuerbescheid vom FA eingetroffen', meta: 'ESt 2024 &middot; Pruefung ausstehend', date: '28.02.2026 08:00' },
+        { dot: 'green', icon: 'check', text: 'Zustimmung erhalten &ndash; signiert', meta: 'Via Yousign', date: '15.02.2026 13:20' },
+        { dot: 'blue', icon: 'send', text: 'JA-Paket versendet', meta: 'An: stein@architektur-stein.de', date: '08.02.2026 10:00' },
+        { dot: 'green', icon: 'check', text: 'Dokumente generiert', meta: 'PDF-Merge mit Wasserzeichen + AGB', date: '07.02.2026 16:00' },
+        { dot: 'muted', icon: 'info', text: 'JA-Prozess gestartet fur Veranlagungsjahr 2024', meta: 'Automatisch generiert', date: '15.01.2026 08:00' }
+      ]
+    }
+  };
+
+  function renderPanel(name) {
+    var m = mandanten[name];
+    if (!m) return;
+    pTitle.textContent = name;
+
+    var html = '';
+
+    // Stammdaten
+    html += '<div class="panel-section"><div class="panel-section-title">Stammdaten</div><ul class="kv-list">';
+    html += '<li class="kv-item"><span class="kv-label">Mandant-Nr.</span><span class="kv-value">' + m.nr + '</span></li>';
+    html += '<li class="kv-item"><span class="kv-label">Typ</span><span class="kv-value">' + m.typ + '</span></li>';
+    html += '<li class="kv-item"><span class="kv-label">Zustandig FiBu</span><span class="kv-value">' + m.zustaendig + '</span></li>';
+    html += '<li class="kv-item"><span class="kv-label">Veranlagungsjahr</span><span class="kv-value">2024</span></li>';
+    html += '<li class="kv-item"><span class="kv-label">Status</span><span class="badge ' + m.badgeClass + '" style="font-size:11px"><span class="badge-dot"></span>' + m.status + '</span></li>';
+    html += '</ul></div>';
+
+    // Steuerarten
+    if (m.steuerarten && m.steuerarten.length > 0) {
+      html += '<div class="panel-section"><div class="panel-section-title">Steuerarten</div>';
+      html += '<div style="display:flex;flex-direction:column;gap:6px">';
+      m.steuerarten.forEach(function(s) {
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--muted);border-radius:calc(var(--radius) - 2px)">';
+        html += '<span style="font-size:13px;font-weight:600">' + s.art + '</span>';
+        html += '<span class="badge ' + s.badge + '" style="font-size:11px"><span class="badge-dot"></span>' + s.status + '</span>';
+        html += '</div>';
+      });
+      html += '</div></div>';
+    }
+
+    // Bescheid-Status
+    if (m.bescheid) {
+      var bIcon = m.bescheid.status === 'ok' ? svgCheck : svgInfo;
+      var bBg = m.bescheid.status === 'ok' ? 'var(--green-light)' : m.bescheid.status === 'nicht ok' ? 'var(--red-light)' : 'var(--amber-light)';
+      var bColor = m.bescheid.status === 'ok' ? 'var(--green)' : m.bescheid.status === 'nicht ok' ? 'var(--red)' : 'var(--amber)';
+      html += '<div class="panel-section" style="background:' + bBg + '">';
+      html += '<div class="panel-section-title">Bescheid-Status</div>';
+      html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">';
+      html += '<span style="color:' + bColor + '">' + bIcon + '</span>';
+      html += '<span style="font-weight:600;font-size:14px;color:' + bColor + '">' + m.bescheid.label + '</span></div>';
+      html += '<div style="font-size:12px;color:var(--muted-fg)">Datum: ' + m.bescheid.date + '</div>';
+      if (m.bescheid.status === 'nicht ok') {
+        html += '<button class="btn btn-primary" style="width:100%;justify-content:center;background:var(--red);color:white;font-size:13px;padding:8px;margin-top:10px">Einspruch vorbereiten</button>';
+      }
+      html += '</div>';
+    }
+
+    // Aktion
+    if (m.aktion) {
+      html += '<div class="panel-section" style="background:' + m.aktion.bg + '">';
+      html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">';
+      html += '<span style="color:' + m.aktion.color + '">' + svgSend + '</span>';
+      html += '<span style="font-weight:600;font-size:13px;color:' + m.aktion.color + '">Nachste Aktion</span></div>';
+      html += '<p style="font-size:13px;color:var(--fg);margin-bottom:12px">' + m.aktion.text + '</p>';
+      html += '<button class="btn btn-primary" style="width:100%;justify-content:center;background:' + m.aktion.btnBg + ';color:white;font-size:14px;padding:10px">' + m.aktion.btn + '</button>';
+      html += '</div>';
+    }
+
+    // Dokumente
+    if (m.docs.length > 0) {
+      html += '<div class="panel-section"><div class="panel-section-title">Dokumente</div><ul class="doc-list">';
+      m.docs.forEach(function(d) {
+        var iconStyle = d.muted ? ' style="background:var(--muted);color:var(--muted-fg)"' : '';
+        html += '<li class="doc-item"><div class="doc-icon"' + iconStyle + '>PDF</div>';
+        html += '<div class="doc-info"><div class="doc-name">' + d.name + '</div><div class="doc-meta">' + d.meta + '</div></div>';
+        html += '<div class="doc-action">' + svgDl + '</div></li>';
+      });
+      html += '</ul></div>';
+    } else {
+      html += '<div class="panel-section"><div class="panel-section-title">Dokumente</div>';
+      html += '<p style="font-size:13px;color:var(--muted-fg)">Noch keine Dokumente vorhanden.</p></div>';
+    }
+
+    // Compliance-Log
+    html += '<div class="panel-section"><div class="panel-section-title">Compliance-Log</div><ul class="timeline">';
+    m.log.forEach(function(l) {
+      var icon = l.icon === 'check' ? svgCheck : l.icon === 'send' ? svgSend : svgInfo;
+      html += '<li class="timeline-item"><div class="timeline-dot ' + l.dot + '">' + icon + '</div>';
+      html += '<div class="timeline-content"><div class="timeline-text">' + l.text + '</div>';
+      html += '<div class="timeline-meta">' + l.meta + '</div>';
+      html += '<div class="timeline-meta">' + l.date + '</div></div></li>';
+    });
+    html += '</ul></div>';
+
+    // Nextcloud
+    html += '<div class="panel-section"><div class="panel-section-title">Archiv</div>';
+    html += '<a href="#" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--muted);border-radius:var(--radius);text-decoration:none;color:var(--fg);font-size:13px;font-weight:500;transition:background 0.15s" onmouseover="this.style.background=\'var(--border)\'" onmouseout="this.style.background=\'var(--muted)\'">';
+    html += svgFolder + '<div><div>Nextcloud-Ordner offnen</div><div style="font-size:11px;color:var(--muted-fg)">/Mandanten/' + m.slug + '/JA-2024/</div></div>' + svgExt + '</a></div>';
+
+    pBody.innerHTML = html;
+  }
+
+  function openPanel(name) {
+    renderPanel(name);
+    panel.classList.add('open');
+    overlay.classList.add('open');
+  }
+
+  function closePanel() {
+    panel.classList.remove('open');
+    overlay.classList.remove('open');
+  }
+
+  // Click on mandant name opens panel with that mandant's data
+  document.querySelectorAll('.mandant-name').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openPanel(el.textContent.trim());
+    });
+  });
+
+  overlay.addEventListener('click', closePanel);
+  closeBtn.addEventListener('click', closePanel);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closePanel();
+  });
+
+  // ── View Switching (Dashboard ↔ JA-Versand) ──
+  var viewDashboard = document.getElementById('view-dashboard');
+  var viewJA = document.getElementById('view-ja-versand');
+  var sidebarItems = document.querySelectorAll('.sidebar-nav-item');
+  var breadcrumbLabel = document.querySelector('.topbar-breadcrumb span');
+
+  function switchView(viewName) {
+    closePanel();
+    sidebarItems.forEach(function(item) { item.classList.remove('active'); });
+
+    if (viewName === 'dashboard') {
+      viewDashboard.style.display = '';
+      viewJA.style.display = 'none';
+      breadcrumbLabel.textContent = 'Mein Dashboard';
+      sidebarItems[0].classList.add('active');
+    } else {
+      viewDashboard.style.display = 'none';
+      viewJA.style.display = '';
+      breadcrumbLabel.textContent = 'JA-Versand';
+      sidebarItems[1].classList.add('active');
+    }
+  }
+
+  // Sidebar click handlers
+  sidebarItems[0].addEventListener('click', function() { switchView('dashboard'); });
+  sidebarItems[1].addEventListener('click', function() { switchView('ja-versand'); });
+
+  // Dashboard year selector
+  document.querySelectorAll('#dash-year-selector .year-option').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('#dash-year-selector .year-option').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
