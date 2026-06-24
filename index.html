@@ -1213,6 +1213,67 @@
     gap: 16px;
   }
 
+  /* ── Kapazitäts-Cockpit ── */
+  .kap-bar-track {
+    height: 22px;
+    background: var(--muted);
+    border-radius: calc(var(--radius) - 4px);
+    overflow: hidden;
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .kap-bar-fill {
+    height: 100%;
+    border-radius: calc(var(--radius) - 4px);
+    transition: width 0.4s ease;
+  }
+  .kap-bar-value {
+    position: absolute;
+    top: 0;
+    right: 8px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .kap-cap-marker {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 2px;
+    background: var(--fg);
+    opacity: 0.45;
+  }
+  .kap-decision {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--card);
+    margin-bottom: 10px;
+  }
+  .kap-decision:last-child { margin-bottom: 0; }
+  .kap-decision-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .kap-decision-title { font-size: 13px; font-weight: 600; color: var(--fg); margin-bottom: 3px; }
+  .kap-decision-text { font-size: 12px; color: var(--muted-fg); line-height: 1.5; }
+
   /* ── Responsive ── */
   @media (max-width: 1400px) {
     .pipeline-grid {
@@ -1248,6 +1309,11 @@
         <li class="sidebar-nav-item active" data-view="dashboard">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
           Mein Dashboard
+        </li>
+        <li class="sidebar-nav-item" data-view="kapazitaet">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16h2v3H7z"/><path d="M12 11h2v8h-2z"/><path d="M17 7h2v12h-2z"/></svg>
+          Partnerrunde
+          <span class="sidebar-nav-badge red">2</span>
         </li>
       </ul>
     </div>
@@ -1623,6 +1689,394 @@
                     <span class="badge badge-blue" style="font-size:11px">Warte auf Signatur</span>
                   </li>
                 </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ KAPAZITÄTS-COCKPIT VIEW ══ -->
+      <div class="main-scroll" id="view-kapazitaet" style="display:none">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Kapazit&auml;ts-Cockpit</div>
+            <div class="page-subtitle">Partnerrunde &middot; KW 26 &middot; Kanzlei Dr. Keller &mdash; 18 Mitarbeitende &middot; 4 Teams</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="btn btn-outline">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              Export
+            </button>
+            <button class="btn btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              Entscheidung erfassen
+            </button>
+          </div>
+        </div>
+
+        <!-- ── KPI Cards ── -->
+        <div class="dashboard-grid" style="grid-template-columns:repeat(5,1fr)">
+          <div class="dash-card has-breakdown" style="border-left:3px solid var(--amber)" onclick="toggleBreakdown(event,'bd-kap-auslastung')">
+            <div class="dash-card-label">Gesamt-Auslastung</div>
+            <div class="dash-card-value" style="color:var(--amber)">89%</div>
+            <div class="dash-card-sub">Soll 635 h &middot; Ist 565 h &middot; Details &darr;</div>
+            <div class="dash-card-breakdown" id="bd-kap-auslastung">
+              <div class="dash-breakdown-row"><span class="bd-label"><span class="bd-dot" style="background:var(--amber)"></span>Soll-Kapazit&auml;t</span><span><span class="bd-count">635 h</span></span></div>
+              <div class="dash-breakdown-row"><span class="bd-label"><span class="bd-dot" style="background:var(--green)"></span>Ist-Buchungen</span><span><span class="bd-count">565 h</span></span></div>
+              <div class="dash-breakdown-row"><span class="bd-label"><span class="bd-dot" style="background:var(--blue)"></span>Freie Kapazit&auml;t</span><span><span class="bd-count">102 h</span></span></div>
+            </div>
+          </div>
+          <div class="dash-card has-breakdown" style="border-left:3px solid var(--red)" onclick="toggleBreakdown(event,'bd-kap-engpass')">
+            <div class="dash-card-label">Engp&auml;sse</div>
+            <div class="dash-card-value" style="color:var(--red)">2 Teams</div>
+            <div class="dash-card-sub">Team Weber 104% &middot; Details &darr;</div>
+            <div class="dash-card-breakdown" id="bd-kap-engpass">
+              <div class="dash-breakdown-row"><span class="bd-label"><span class="bd-dot" style="background:var(--red)"></span>Team Weber (ESt)</span><span><span class="bd-count">104%</span></span></div>
+              <div class="dash-breakdown-row"><span class="bd-label"><span class="bd-dot" style="background:var(--red)"></span>Person &gt;110%</span><span><span class="bd-count">1</span></span></div>
+            </div>
+          </div>
+          <div class="dash-card has-breakdown" style="border-left:3px solid var(--blue)" onclick="toggleBreakdown(event,'bd-kap-frei')">
+            <div class="dash-card-label">Freie Kapazit&auml;t</div>
+            <div class="dash-card-value" style="color:var(--blue)">102 h</div>
+            <div class="dash-card-sub">pro Woche &middot; Details &darr;</div>
+            <div class="dash-card-breakdown" id="bd-kap-frei">
+              <div class="dash-breakdown-row"><span class="bd-label"><span class="bd-dot" style="background:var(--blue)"></span>Beratung</span><span><span class="bd-count">+70 h</span></span></div>
+              <div class="dash-breakdown-row"><span class="bd-label"><span class="bd-dot" style="background:var(--green)"></span>FiBu</span><span><span class="bd-count">+40 h</span></span></div>
+              <div class="dash-breakdown-row"><span class="bd-label"><span class="bd-dot" style="background:var(--green)"></span>Lohn</span><span><span class="bd-count">+10 h</span></span></div>
+            </div>
+          </div>
+          <div class="dash-card" style="border-left:3px solid var(--red)">
+            <div class="dash-card-label">Fristen-Risiko</div>
+            <div class="dash-card-value" style="color:var(--red)">12 Mandate</div>
+            <div class="dash-card-sub">ESt bis 31.07. nicht im Plan</div>
+          </div>
+          <div class="dash-card" style="border-left:3px solid var(--amber)">
+            <div class="dash-card-label">Abrechenbare Quote</div>
+            <div class="dash-card-value" style="color:var(--amber)">74%</div>
+            <div class="dash-card-sub">Ziel: 78%</div>
+          </div>
+        </div>
+
+        <div class="dash-two-col" style="align-items:start">
+          <!-- Left Column -->
+          <div>
+            <!-- Team-Auslastung -->
+            <div class="dash-section">
+              <div class="dash-section-title">Team-Auslastung &mdash; Partnerrunde</div>
+              <div class="card" style="overflow:hidden">
+                <table style="width:100%">
+                  <thead>
+                    <tr>
+                      <th>Team / Partner</th>
+                      <th style="width:60px">Pers.</th>
+                      <th style="width:200px">Auslastung</th>
+                      <th style="width:70px">Abr.</th>
+                      <th style="width:70px">Kap.</th>
+                      <th style="width:130px">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div style="font-weight:500">Team A &middot; Dr. Martin Keller</div>
+                        <div style="font-size:11px;color:var(--muted-fg)">Jahresabschluss &middot; Soll 180 h</div>
+                      </td>
+                      <td style="font-variant-numeric:tabular-nums">5</td>
+                      <td>
+                        <div style="display:flex;align-items:center;gap:8px">
+                          <div class="kap-bar-track">
+                            <div class="kap-bar-fill" style="width:92%;background:var(--amber)"></div>
+                            <div class="kap-cap-marker" style="left:calc(100% / 1.1)"></div>
+                            <div class="kap-bar-value">92%</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style="font-variant-numeric:tabular-nums">78%</td>
+                      <td style="font-variant-numeric:tabular-nums;color:var(--muted-fg)">&minus;0 h</td>
+                      <td><span class="badge badge-amber" style="font-size:11px"><span class="badge-dot"></span>Optimal</span></td>
+                    </tr>
+                    <tr style="background:var(--red-light)">
+                      <td>
+                        <div style="font-weight:500">Team B &middot; Dr. Sabine Weber</div>
+                        <div style="font-size:11px;color:var(--muted-fg)">Einkommensteuer &middot; Soll 145 h</div>
+                      </td>
+                      <td style="font-variant-numeric:tabular-nums">4</td>
+                      <td>
+                        <div style="display:flex;align-items:center;gap:8px">
+                          <div class="kap-bar-track">
+                            <div class="kap-bar-fill" style="width:100%;background:var(--red)"></div>
+                            <div class="kap-cap-marker" style="left:calc(100% / 1.1)"></div>
+                            <div class="kap-bar-value" style="color:white">104%</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style="font-variant-numeric:tabular-nums">81%</td>
+                      <td style="font-variant-numeric:tabular-nums;color:var(--red);font-weight:600">&minus;6 h</td>
+                      <td><span class="badge badge-red" style="font-size:11px"><span class="badge-dot"></span>&Uuml;berlastet</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div style="font-weight:500">Team C &middot; Thomas Brandt</div>
+                        <div style="font-size:11px;color:var(--muted-fg)">FiBu / Lohn &middot; Soll 210 h</div>
+                      </td>
+                      <td style="font-variant-numeric:tabular-nums">6</td>
+                      <td>
+                        <div style="display:flex;align-items:center;gap:8px">
+                          <div class="kap-bar-track">
+                            <div class="kap-bar-fill" style="width:86%;background:var(--green)"></div>
+                            <div class="kap-cap-marker" style="left:calc(100% / 1.1)"></div>
+                            <div class="kap-bar-value">86%</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style="font-variant-numeric:tabular-nums">71%</td>
+                      <td style="font-variant-numeric:tabular-nums;color:var(--green);font-weight:600">+29 h</td>
+                      <td><span class="badge badge-green" style="font-size:11px"><span class="badge-dot"></span>Optimal</span></td>
+                    </tr>
+                    <tr style="background:var(--blue-light)">
+                      <td>
+                        <div style="font-weight:500">Team D &middot; Dr. Petra Hofmann</div>
+                        <div style="font-size:11px;color:var(--muted-fg)">Beratung / Sonderprojekte &middot; Soll 100 h</div>
+                      </td>
+                      <td style="font-variant-numeric:tabular-nums">3</td>
+                      <td>
+                        <div style="display:flex;align-items:center;gap:8px">
+                          <div class="kap-bar-track">
+                            <div class="kap-bar-fill" style="width:68%;background:var(--blue)"></div>
+                            <div class="kap-cap-marker" style="left:calc(100% / 1.1)"></div>
+                            <div class="kap-bar-value">68%</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style="font-variant-numeric:tabular-nums">64%</td>
+                      <td style="font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600">+32 h</td>
+                      <td><span class="badge badge-blue" style="font-size:11px"><span class="badge-dot"></span>Freie Kapazit&auml;t</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Engpass-Heatmap nach Leistungsart -->
+            <div class="dash-section">
+              <div class="dash-section-title">Engpass-Heatmap nach Leistungsart</div>
+              <div class="card" style="padding:16px">
+                <div style="font-size:12px;color:var(--muted-fg);margin-bottom:14px">Bedarf vs. Kapazit&auml;t &middot; kommende 8 Wochen</div>
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <!-- JA -->
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:150px;flex-shrink:0;font-size:13px;font-weight:500">Jahresabschluss (JA)</div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:100%;background:var(--red)"></div>
+                      <div class="kap-bar-value" style="color:white">Bedarf 320 h</div>
+                    </div>
+                    <div style="width:120px;flex-shrink:0;text-align:right;font-size:12px;font-variant-numeric:tabular-nums"><span style="color:var(--muted-fg)">Kap. 290 h</span> &middot; <span style="color:var(--red);font-weight:600">&minus;30 h</span></div>
+                  </div>
+                  <!-- ESt -->
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:150px;flex-shrink:0;font-size:13px;font-weight:500">Einkommensteuer (ESt)</div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:100%;background:var(--red)"></div>
+                      <div class="kap-bar-value" style="color:white">Bedarf 410 h</div>
+                    </div>
+                    <div style="width:120px;flex-shrink:0;text-align:right;font-size:12px;font-variant-numeric:tabular-nums"><span style="color:var(--muted-fg)">Kap. 350 h</span> &middot; <span style="color:var(--red);font-weight:600">&minus;60 h</span></div>
+                  </div>
+                  <!-- FiBu -->
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:150px;flex-shrink:0;font-size:13px;font-weight:500">FiBu</div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:86%;background:var(--green)"></div>
+                      <div class="kap-bar-value">Bedarf 240 h</div>
+                    </div>
+                    <div style="width:120px;flex-shrink:0;text-align:right;font-size:12px;font-variant-numeric:tabular-nums"><span style="color:var(--muted-fg)">Kap. 280 h</span> &middot; <span style="color:var(--green);font-weight:600">+40 h</span></div>
+                  </div>
+                  <!-- Lohn -->
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:150px;flex-shrink:0;font-size:13px;font-weight:500">Lohn</div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:93%;background:var(--green)"></div>
+                      <div class="kap-bar-value">Bedarf 130 h</div>
+                    </div>
+                    <div style="width:120px;flex-shrink:0;text-align:right;font-size:12px;font-variant-numeric:tabular-nums"><span style="color:var(--muted-fg)">Kap. 140 h</span> &middot; <span style="color:var(--green);font-weight:600">+10 h</span></div>
+                  </div>
+                  <!-- Beratung -->
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:150px;flex-shrink:0;font-size:13px;font-weight:500">Beratung</div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:56%;background:var(--blue)"></div>
+                      <div class="kap-bar-value">Bedarf 90 h</div>
+                    </div>
+                    <div style="width:120px;flex-shrink:0;text-align:right;font-size:12px;font-variant-numeric:tabular-nums"><span style="color:var(--muted-fg)">Kap. 160 h</span> &middot; <span style="color:var(--blue);font-weight:600">+70 h</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entscheidungsvorlagen -->
+            <div class="dash-section">
+              <div class="dash-section-title">Entscheidungsvorlagen f&uuml;r die Partnerrunde</div>
+              <div class="card" style="padding:16px">
+                <div class="kap-decision">
+                  <div class="kap-decision-num">1</div>
+                  <div style="flex:1">
+                    <div class="kap-decision-title">Umverteilung: 2 ESt-Mandate von Team Weber &rarr; Team Hofmann</div>
+                    <div class="kap-decision-text">Nutzt freie Beratungskapazit&auml;t (+32 h). Wirkung: Team Weber von 104% &rarr; ~96%.</div>
+                  </div>
+                  <span class="badge badge-green" style="font-size:11px;height:fit-content"><span class="badge-dot"></span>Sofort umsetzbar</span>
+                </div>
+                <div class="kap-decision">
+                  <div class="kap-decision-num">2</div>
+                  <div style="flex:1">
+                    <div class="kap-decision-title">Tempor&auml;re Aushilfe ESt: externe Kraft 20 h/Woche bis 31.07.</div>
+                    <div class="kap-decision-text">Wirkung: schlie&szlig;t die Fristen-L&uuml;cke (12 Mandate).</div>
+                  </div>
+                  <span class="badge badge-amber" style="font-size:11px;height:fit-content"><span class="badge-dot"></span>Kurzfristig</span>
+                </div>
+                <div class="kap-decision">
+                  <div class="kap-decision-num">3</div>
+                  <div style="flex:1">
+                    <div class="kap-decision-title">Strukturelle Einstellung: 1 VZ-Berufstr&auml;ger:in ESt/JA ab Q4</div>
+                    <div class="kap-decision-text">Wirkung: schlie&szlig;t die strukturelle L&uuml;cke von &minus;90 h/Woche &uuml;ber JA + ESt.</div>
+                  </div>
+                  <span class="badge badge-blue" style="font-size:11px;height:fit-content"><span class="badge-dot"></span>Mittelfristig &middot; Partner-Entscheid</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <!-- Fristen-/Deadline-Risiko -->
+            <div class="dash-section">
+              <div class="dash-section-title">Fristen- / Deadline-Risiko</div>
+              <div class="card" style="padding:16px;border-left:3px solid var(--red)">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px">
+                  <div>
+                    <div style="font-size:14px;font-weight:600">ESt-Erkl&auml;rungen</div>
+                    <div style="font-size:12px;color:var(--muted-fg)">Frist 31.07.2026</div>
+                  </div>
+                  <span class="badge badge-red" style="font-size:11px"><span class="badge-dot"></span>12 Mandate nicht im Plan</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">
+                  <div style="text-align:center;padding:10px;background:var(--muted);border-radius:calc(var(--radius) - 2px)">
+                    <div style="font-size:20px;font-weight:700">47</div>
+                    <div style="font-size:11px;color:var(--muted-fg)">offene Mandate</div>
+                  </div>
+                  <div style="text-align:center;padding:10px;background:var(--muted);border-radius:calc(var(--radius) - 2px)">
+                    <div style="font-size:20px;font-weight:700">~190 h</div>
+                    <div style="font-size:11px;color:var(--muted-fg)">ben&ouml;tigt</div>
+                  </div>
+                  <div style="text-align:center;padding:10px;background:var(--muted);border-radius:calc(var(--radius) - 2px)">
+                    <div style="font-size:20px;font-weight:700;color:var(--red)">~150 h</div>
+                    <div style="font-size:11px;color:var(--muted-fg)">verf&uuml;gbar</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card" style="padding:16px;margin-top:12px;border-left:3px solid var(--amber)">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+                  <div>
+                    <div style="font-size:14px;font-weight:600">Jahresabschl&uuml;sse</div>
+                    <div style="font-size:12px;color:var(--muted-fg)">Frist 30.09.2026 &middot; 23 offene Mandate</div>
+                  </div>
+                  <span class="badge badge-green" style="font-size:11px"><span class="badge-dot"></span>Im Plan</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Einzel-Auslastung (Engpass-Treiber) -->
+            <div class="dash-section">
+              <div class="dash-section-title">Einzel-Auslastung &mdash; Engpass-Treiber</div>
+              <div class="card" style="padding:16px">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:170px;flex-shrink:0">
+                      <div style="font-size:13px;font-weight:500">Julia Brenner</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">ESt</div>
+                    </div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:100%;background:var(--red)"></div>
+                      <div class="kap-cap-marker" style="left:calc(100% / 1.12)"></div>
+                      <div class="kap-bar-value" style="color:white">112%</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:170px;flex-shrink:0">
+                      <div style="font-size:13px;font-weight:500">Dr. Sabine Weber</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">Partnerin &middot; ESt</div>
+                    </div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:100%;background:var(--red)"></div>
+                      <div class="kap-cap-marker" style="left:calc(100% / 1.12)"></div>
+                      <div class="kap-bar-value" style="color:white">108%</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:170px;flex-shrink:0">
+                      <div style="font-size:13px;font-weight:500">Michael Stark</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">JA</div>
+                    </div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:88%;background:var(--amber)"></div>
+                      <div class="kap-cap-marker" style="left:calc(100% / 1.12)"></div>
+                      <div class="kap-bar-value">98%</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:170px;flex-shrink:0">
+                      <div style="font-size:13px;font-weight:500">Dr. Martin Keller</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">Partner &middot; JA</div>
+                    </div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:84%;background:var(--amber)"></div>
+                      <div class="kap-cap-marker" style="left:calc(100% / 1.12)"></div>
+                      <div class="kap-bar-value">94%</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:170px;flex-shrink:0">
+                      <div style="font-size:13px;font-weight:500">Thomas Brandt</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">Partner &middot; FiBu</div>
+                    </div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:79%;background:var(--green)"></div>
+                      <div class="kap-cap-marker" style="left:calc(100% / 1.12)"></div>
+                      <div class="kap-bar-value">88%</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:170px;flex-shrink:0">
+                      <div style="font-size:13px;font-weight:500">Lena Vogt</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">FiBu</div>
+                    </div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:73%;background:var(--green)"></div>
+                      <div class="kap-cap-marker" style="left:calc(100% / 1.12)"></div>
+                      <div class="kap-bar-value">82%</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:170px;flex-shrink:0">
+                      <div style="font-size:13px;font-weight:500">Dr. Petra Hofmann</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">Partnerin &middot; Beratung</div>
+                    </div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:59%;background:var(--blue)"></div>
+                      <div class="kap-cap-marker" style="left:calc(100% / 1.12)"></div>
+                      <div class="kap-bar-value">66%</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:170px;flex-shrink:0">
+                      <div style="font-size:13px;font-weight:500">Sandra Klein</div>
+                      <div style="font-size:11px;color:var(--muted-fg)">Beratung &middot; Teilzeit 20 h</div>
+                    </div>
+                    <div class="kap-bar-track">
+                      <div class="kap-bar-fill" style="width:54%;background:var(--blue)"></div>
+                      <div class="kap-cap-marker" style="left:calc(100% / 1.12)"></div>
+                      <div class="kap-bar-value">61%</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -3920,9 +4374,10 @@ document.addEventListener('click', function(e) {
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closePanel(); });
 
   // ── View Switching ──
-  var allViews = ['dashboard', 'neue-mandate', 'onboarding', 'ja-versand', 'est-versand', 'zeitbuchungen', 'mandantenstamm'];
+  var allViews = ['dashboard', 'kapazitaet', 'neue-mandate', 'onboarding', 'ja-versand', 'est-versand', 'zeitbuchungen', 'mandantenstamm'];
   var viewLabels = {
     'dashboard': 'Mein Dashboard',
+    'kapazitaet': 'Partnerrunde',
     'neue-mandate': 'Neue Mandate',
     'onboarding': 'Onboarding-Status',
     'ja-versand': 'JA-Prozess',
